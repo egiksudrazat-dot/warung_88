@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARUNG 88 — Reservasi Kuliner Tradisional Jawa Modern</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-w88 sticky-top no-print">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="assets/images/logo-warung88.svg" alt="Logo Warung 88" width="38" height="38">
+            <div>
+                <span class="d-block lh-1 fs-5">WARUNG 88</span>
+                <small style="font-size: 0.68rem; color: #FFCC80; letter-spacing: 1px;">KULINER JAWA MODERN</small>
+            </div>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#menu">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">Area Tempat</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" id="navAuthArea">
+                <a href="login.html" class="btn btn-sm btn-outline-light rounded-3 px-3">Login</a>
+                <a href="register.html" class="btn btn-sm btn-w88 px-3">Daftar</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO BANNER -->
+<section id="home" class="hero-w88 py-5">
+    <div class="container py-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <div class="hero-badge mb-3">
+                    <i class="bi bi-stars"></i>
+                    <span>Cita Rasa Jawa Autentik &bull; Nuansa Elegan Modern</span>
+                </div>
+                <h1 class="fw-bold mb-3">Sugeng Rawuh di <span style="color:#FFB74D;">WARUNG 88</span></h1>
+                <p class="lead text-light opacity-90 mb-4" style="max-width: 600px;">
+                    Nikmati kehangatan hidangan khas Nusantara dan Jawa dalam balutan pendopo kayu jati, lesehan taman asri, hingga Area VIP dan Outdoor. Pesan meja favorit Anda dengan mudah secara online.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="booking.html" class="btn btn-w88 btn-lg px-4">
+                        <i class="bi bi-calendar2-check me-2"></i>Booking Sekarang
+                    </a>
+                    <a href="area.html" class="btn btn-outline-light btn-lg px-4 rounded-3">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Lihat Denah Tempat
+                    </a>
+                </div>
+                <div class="row g-3 mt-4 pt-2">
+                    <div class="col-auto">
+                        <div class="px-3 py-2 rounded-3" style="background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);">
+                            <small class="d-block text-warning fw-semibold">Jam Buka</small>
+                            <span class="small">Setiap Hari, 10.00 - 22.00 WIB</span>
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <div class="px-3 py-2 rounded-3" style="background: rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);">
+                            <small class="d-block text-warning fw-semibold">Lokasi</small>
+                            <span class="small">Jl. Panembahan Senopati No. 88, Yogyakarta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEKILAS TENTANG KAMI -->
+<section id="tentang" class="py-5">
+    <div class="container py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <div class="card-w88-static p-2">
+                    <img src="assets/images/hero-warung.svg" alt="Suasana Interior Warung 88" class="img-fluid rounded-3 w-100">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-2">Tentang Warung 88</span>
+                <h2 class="fw-bold mb-3">Harmoni Tradisi Jawa &amp; Kenyamanan Modern</h2>
+                <p class="text-muted">
+                    <strong>WARUNG 88</strong> lahir dari kecintaan terhadap warisan kuliner Jawa yang kaya rempah dan keramahtamahan khas Nusantara. Setiap sudut ruangan dirancang dengan sentuhan kayu jati, ornamen motif batik parang dan kawung, serta pencahayaan lentera hangat.
+                </p>
+                <p class="text-muted mb-4">
+                    Baik untuk makan malam keluarga, arisan, jamuan bisnis, maupun perayaan spesial di Area VIP dan Outdoor, sistem reservasi kami memastikan tempat duduk Anda siap sebelum Anda tiba.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-white border">
+                            <i class="bi bi-clock-history fs-4 text-warning"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Jam Operasional</h6>
+                                <small class="text-muted d-block">Senin - Jumat: 10.00 - 22.00</small>
+                                <small class="text-muted d-block">Sabtu - Minggu: 09.00 - 23.00</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-start gap-3 p-3 rounded-3 bg-white border">
+                            <i class="bi bi-telephone-inbound fs-4 text-warning"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Kontak &amp; Alamat</h6>
+                                <small class="text-muted d-block">(0274) 888-0088</small>
+                                <small class="text-muted d-block">Jl. Panembahan Senopati No. 88</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PILIHAN AREA TEMPAT -->
+<section id="area" class="py-5" style="background-color: var(--w88-cream-alt);">
+    <div class="container py-3">
+        <div class="text-center mb-4">
+            <span class="text-uppercase fw-bold small" style="color: var(--w88-orange); letter-spacing: 1.5px;">Pilihan Ruangan</span>
+            <h2 class="fw-bold mt-1">Empat Suasana Istimewa untuk Anda</h2>
+            <div class="javanese-divider"><span>&#10022;</span></div>
+            <p class="text-muted mx-auto" style="max-width: 620px;">
+                Pilih area tempat makan yang paling sesuai dengan acara Anda dan lihat denah posisi meja secara langsung.
+            </p>
+        </div>
+
+        <div class="row g-4" id="indexAreaGrid">
+            <div class="col-md-6 col-lg-3">
+                <div class="card-w88 h-100 d-flex flex-column wood-top-accent">
+                    <img src="assets/images/area-aula.jpeg" alt="Area Aula" class="w-100" style="height: 220px; object-fit: cover;">
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="fw-bold mb-0">Area Aula</h4>
+                            <span class="badge rounded-pill" style="background-color: var(--w88-dark); color: #FFCC80;">44 Kursi</span>
+                        </div>
+                        <p class="text-muted small flex-grow-1">Ruang makan utama berarsitektur pendopo joglo modern dengan meja dan kursi kayu jati pilihan, ukiran khas Jawa, serta alunan gamelan lembut. Cocok untuk makan keluarga maupun jamuan tamu.</p>
+                        <div class="d-flex justify-content-between align-items-center py-2 px-3 rounded-3 mb-3" style="background-color: var(--w88-cream);">
+                            <span class="small text-muted">Biaya Booking Mulai</span>
+                            <strong style="color: var(--w88-orange);">Rp 50.000</strong>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="area.html?id_area=1" class="btn btn-outline-wood flex-grow-1">Lihat Denah (7)</a>
+                            <a href="booking.html?id_area=1" class="btn btn-w88">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-w88 h-100 d-flex flex-column wood-top-accent">
+                    <img src="assets/images/area-lesehan.jpeg" alt="Area Lesehan" class="w-100" style="height: 220px; object-fit: cover;">
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="fw-bold mb-0">Area Lesehan</h4>
+                            <span class="badge rounded-pill" style="background-color: var(--w88-dark); color: #FFCC80;">36 Kursi</span>
+                        </div>
+                        <p class="text-muted small flex-grow-1">Area duduk santai tradisional di atas tikar anyaman alami dan bantal motif batik parang, dikelilingi sekat ukir kayu dan gemericik kolam taman indoor yang menenangkan.</p>
+                        <div class="d-flex justify-content-between align-items-center py-2 px-3 rounded-3 mb-3" style="background-color: var(--w88-cream);">
+                            <span class="small text-muted">Biaya Booking Mulai</span>
+                            <strong style="color: var(--w88-orange);">Rp 75.000</strong>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="area.html?id_area=2" class="btn btn-outline-wood flex-grow-1">Lihat Denah (6)</a>
+                            <a href="booking.html?id_area=2" class="btn btn-w88">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-w88 h-100 d-flex flex-column wood-top-accent">
+                    <img src="assets/images/area-vip.jpeg" alt="Area VIP" class="w-100" style="height: 220px; object-fit: cover;">
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="fw-bold mb-0">Area VIP</h4>
+                            <span class="badge rounded-pill" style="background-color: var(--w88-dark); color: #FFCC80;">32 Kursi</span>
+                        </div>
+                        <p class="text-muted small flex-grow-1">Ruang eksklusif lantai atas yang nyaman dan privat dengan dinding panel kayu hangat, pencahayaan lentera, serta meja dan kursi pilihan untuk acara spesial dan pertemuan privat.</p>
+                        <div class="d-flex justify-content-between align-items-center py-2 px-3 rounded-3 mb-3" style="background-color: var(--w88-cream);">
+                            <span class="small text-muted">Biaya Booking Mulai</span>
+                            <strong style="color: var(--w88-orange);">Rp 150.000</strong>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="area.html?id_area=3" class="btn btn-outline-wood flex-grow-1">Lihat Denah (5)</a>
+                            <a href="booking.html?id_area=3" class="btn btn-w88">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card-w88 h-100 d-flex flex-column wood-top-accent">
+                    <img src="assets/images/area-outdoor.jpeg" alt="Area Outdoor" class="w-100" style="height: 220px; object-fit: cover;">
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="fw-bold mb-0">Area Outdoor</h4>
+                            <span class="badge rounded-pill" style="background-color: var(--w88-dark); color: #FFCC80;">28 Kursi</span>
+                        </div>
+                        <p class="text-muted small flex-grow-1">Area taman terbuka berumput hijau asri dengan meja dan bangku kayu solid, pepohonan rindang, dan lentera gantung. Cocok untuk bersantap santai di udara terbuka bersama keluarga maupun sahabat.</p>
+                        <div class="d-flex justify-content-between align-items-center py-2 px-3 rounded-3 mb-3" style="background-color: var(--w88-cream);">
+                            <span class="small text-muted">Biaya Booking Mulai</span>
+                            <strong style="color: var(--w88-orange);">Rp 50.000</strong>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a href="area.html?id_area=4" class="btn btn-outline-wood flex-grow-1">Lihat Denah (5)</a>
+                            <a href="booking.html?id_area=4" class="btn btn-w88">Pesan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU FAVORIT -->
+<section id="menu" class="py-5">
+    <div class="container py-3">
+        <div class="text-center mb-4">
+            <span class="text-uppercase fw-bold small" style="color: var(--w88-orange); letter-spacing: 1.5px;">Sajian Khas</span>
+            <h2 class="fw-bold mt-1">Menu Unggulan Warung 88</h2>
+            <div class="javanese-divider"><span>&#10022;</span></div>
+        </div>
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <div class="card-w88-static p-2">
+                    <img src="assets/images/menu-makanan.svg" alt="Hidangan Tradisional Jawa Warung 88" class="img-fluid rounded-3 w-100">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 bg-white border h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h6 class="fw-bold mb-0" style="color: var(--w88-dark);">Nasi Liwet Komplit 88</h6>
+                                <span class="badge bg-warning text-dark">Rp 45.000</span>
+                            </div>
+                            <p class="small text-muted mb-0">Nasi gurih santan rempah dengan ayam suwir opor, telur pindang, labu siam, dan areh.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 bg-white border h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h6 class="fw-bold mb-0" style="color: var(--w88-dark);">Ayam Bakar Madu Keraton</h6>
+                                <span class="badge bg-warning text-dark">Rp 52.000</span>
+                            </div>
+                            <p class="small text-muted mb-0">Ayam kampung bakar bumbu kecap manis dan madu hutan, lengkap dengan sambal terasi &amp; lalapan.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 bg-white border h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h6 class="fw-bold mb-0" style="color: var(--w88-dark);">Gudeg Kendil Jogja</h6>
+                                <span class="badge bg-warning text-dark">Rp 42.000</span>
+                            </div>
+                            <p class="small text-muted mb-0">Nangka muda dimasak perlahan dalam kendil tanah liat bersama krecek pedas dan tahu bacem.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 bg-white border h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h6 class="fw-bold mb-0" style="color: var(--w88-dark);">Sate Maranggi &amp; Kambing Muda</h6>
+                                <span class="badge bg-warning text-dark">Rp 65.000</span>
+                            </div>
+                            <p class="small text-muted mb-0">Daging empuk beraroma ketumbar bakar arang dengan sambal kecap cabai rawit segar.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 bg-white border h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h6 class="fw-bold mb-0" style="color: var(--w88-dark);">Wedang Uwuh Rempah Asli</h6>
+                                <span class="badge bg-warning text-dark">Rp 18.000</span>
+                            </div>
+                            <p class="small text-muted mb-0">Minuman hangat kaya jahe bakar, secang, kayu manis, cengkih, dan gula batu tradisional.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-4 bg-white border h-100">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                <h6 class="fw-bold mb-0" style="color: var(--w88-dark);">Es Dawet Ayu Pandan</h6>
+                                <span class="badge bg-warning text-dark">Rp 20.000</span>
+                            </div>
+                            <p class="small text-muted mb-0">Cendol tepung beras pandan segar dengan santan gurih dan sirup gula jawa murni.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALERI WARUNG 88 -->
+<section id="galeri" class="py-5" style="background-color: var(--w88-cream-alt);">
+    <div class="container py-3">
+        <div class="text-center mb-4">
+            <span class="text-uppercase fw-bold small" style="color: var(--w88-orange); letter-spacing: 1.5px;">Galeri Suasana</span>
+            <h2 class="fw-bold mt-1">Momen Hangat di Warung 88</h2>
+            <div class="javanese-divider"><span>&#10022;</span></div>
+        </div>
+        <div class="row g-3">
+            <div class="col-sm-6 col-lg-4">
+                <div class="card-w88 h-100">
+                    <img src="assets/images/hero-warung.svg" alt="Pendopo Utama Warung 88" class="w-100" style="height: 210px; object-fit: cover;">
+                    <div class="px-3 py-2 bg-white">
+                        <small class="fw-semibold" style="color: var(--w88-dark);"><i class="bi bi-camera me-1 text-warning"></i>Pendopo Utama Warung 88</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card-w88 h-100">
+                    <img src="assets/images/area-aula.jpeg" alt="Area Aula Kayu Jati" class="w-100" style="height: 210px; object-fit: cover;">
+                    <div class="px-3 py-2 bg-white">
+                        <small class="fw-semibold" style="color: var(--w88-dark);"><i class="bi bi-camera me-1 text-warning"></i>Area Aula Kayu Jati</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card-w88 h-100">
+                    <img src="assets/images/area-lesehan.jpeg" alt="Area Lesehan Nyaman" class="w-100" style="height: 210px; object-fit: cover;">
+                    <div class="px-3 py-2 bg-white">
+                        <small class="fw-semibold" style="color: var(--w88-dark);"><i class="bi bi-camera me-1 text-warning"></i>Area Lesehan Nyaman</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card-w88 h-100">
+                    <img src="assets/images/area-vip.jpeg" alt="Area VIP Lantai Atas" class="w-100" style="height: 210px; object-fit: cover;">
+                    <div class="px-3 py-2 bg-white">
+                        <small class="fw-semibold" style="color: var(--w88-dark);"><i class="bi bi-camera me-1 text-warning"></i>Area VIP Lantai Atas</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card-w88 h-100">
+                    <img src="assets/images/area-outdoor.jpeg" alt="Area Outdoor Warung 88" class="w-100" style="height: 210px; object-fit: cover;">
+                    <div class="px-3 py-2 bg-white">
+                        <small class="fw-semibold" style="color: var(--w88-dark);"><i class="bi bi-camera me-1 text-warning"></i>Area Outdoor Warung 88</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-lg-4">
+                <div class="card-w88 h-100">
+                    <img src="assets/images/menu-makanan.svg" alt="Hidangan Khas Tradisional Jawa" class="w-100" style="height: 210px; object-fit: cover;">
+                    <div class="px-3 py-2 bg-white">
+                        <small class="fw-semibold" style="color: var(--w88-dark);"><i class="bi bi-camera me-1 text-warning"></i>Hidangan Khas Tradisional Jawa</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA RESERVASI -->
+<section class="py-5 batik-dark-bg text-white">
+    <div class="container py-3 text-center">
+        <h2 class="text-white fw-bold mb-2">Siap Menikmati Sajian Istimewa Bersama Keluarga?</h2>
+        <p class="opacity-75 mb-4 mx-auto" style="max-width: 580px;">
+            Amankan meja pilihan Anda di Area Aula, Lesehan, VIP, atau Outdoor sekarang tanpa antre.
+        </p>
+        <a href="booking.html" class="btn btn-w88 btn-lg px-5">
+            <i class="bi bi-bookmark-check-fill me-2"></i>Booking Sekarang
+        </a>
+    </div>
+</section>
+
+<footer class="footer-w88 mt-auto pt-5 pb-4 no-print">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="assets/images/logo-warung88.svg" alt="Logo Warung 88" width="42" height="42">
+                    <div>
+                        <h5 class="text-white mb-0 font-heritage">WARUNG 88</h5>
+                        <small style="color: #FFCC80;">Cita Rasa Jawa, Nuansa Modern</small>
+                    </div>
+                </div>
+                <p class="small mb-0 opacity-75">
+                    Menghadirkan kehangatan kuliner tradisional Jawa dalam ruang makan pendopo kayu jati, lesehan nyaman, area VIP, dan taman outdoor asri.
+                </p>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
+                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
+                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mt-2">
+                        <a href="admin/login.html" class="small text-decoration-none">
+                            <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+            <span>&copy; 2026 WARUNG 88. Hak Cipta Dilindungi.</span>
+            <span>Sistem Reservasi Tempat Makan Tradisional Jawa Modern</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    W88.syncPublicNavbar('');
+    const db = W88.getDb();
+    const grid = document.getElementById('indexAreaGrid');
+    if (grid && db.areas.length) {
+        grid.innerHTML = db.areas.slice().sort((a, b) => a.id_area - b.id_area).map(area => {
+            const countMeja = db.meja.filter(m => Number(m.id_area) === Number(area.id_area) && m.status === 'Tersedia').length;
+            const harga = W88.getHargaReservasiArea(area.nama_area, 4);
+            const imgUrl = W88.resolveImageUrl(area.foto_area, '');
+            return `
+                <div class="col-md-6 col-lg-3">
+                    <div class="card-w88 h-100 d-flex flex-column wood-top-accent">
+                        <img src="${W88.escapeHtml(imgUrl)}" alt="${W88.escapeHtml(area.nama_area)}" class="w-100" style="height: 220px; object-fit: cover;">
+                        <div class="p-4 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h4 class="fw-bold mb-0">${W88.escapeHtml(area.nama_area)}</h4>
+                                <span class="badge rounded-pill" style="background-color: var(--w88-dark); color: #FFCC80;">
+                                    ${Number(area.kapasitas)} Kursi
+                                </span>
+                            </div>
+                            <p class="text-muted small flex-grow-1">${W88.escapeHtml(area.deskripsi)}</p>
+                            <div class="d-flex justify-content-between align-items-center py-2 px-3 rounded-3 mb-3" style="background-color: var(--w88-cream);">
+                                <span class="small text-muted">Biaya Booking Mulai</span>
+                                <strong style="color: var(--w88-orange);">${W88.formatRupiah(harga)}</strong>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a href="area.html?id_area=${Number(area.id_area)}" class="btn btn-outline-wood flex-grow-1">
+                                    Lihat Denah (${countMeja})
+                                </a>
+                                <a href="booking.html?id_area=${Number(area.id_area)}" class="btn btn-w88">Pesan</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+});
+</script>
+</body>
+</html>

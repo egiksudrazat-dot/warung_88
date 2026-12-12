@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <defs>
+    <radialGradient id="candleBg" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFB74D" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#2B1915"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="#2B1915"/>
+  <rect width="800" height="600" fill="url(#candleBg)"/>
+  <!-- Carved Wood Table -->
+  <rect x="0" y="395" width="800" height="205" fill="#4E342E"/>
+  <rect x="0" y="395" width="800" height="12" fill="#6D4C41"/>
+  <!-- Clay Teapot (Teko Tanah Liat) -->
+  <ellipse cx="260" cy="340" rx="78" ry="68" fill="#8D4E32" stroke="#3E2723" stroke-width="4"/>
+  <path d="M185 330 Q135 305 145 275" fill="none" stroke="#8D4E32" stroke-width="18" stroke-linecap="round"/>
+  <path d="M335 315 Q380 315 375 355 Q370 385 332 375" fill="none" stroke="#8D4E32" stroke-width="14"/>
+  <ellipse cx="260" cy="272" rx="40" ry="12" fill="#A16143"/>
+  <circle cx="260" cy="256" r="10" fill="#6D4C41"/>
+  <!-- Glass of Wedang Uwuh -->
+  <rect x="435" y="250" width="95" height="145" rx="12" fill="#FFFFFF" fill-opacity="0.18" stroke="#FAF6F0" stroke-width="4"/>
+  <rect x="443" y="285" width="79" height="102" rx="8" fill="#C62828" fill-opacity="0.75"/>
+  <path d="M460 230 Q470 205 460 185" fill="none" stroke="#FAF6F0" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M495 230 Q505 200 495 178" fill="none" stroke="#FAF6F0" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round"/>
+  <!-- Glass of Es Dawet -->
+  <rect x="575" y="220" width="95" height="175" rx="12" fill="#FFFFFF" fill-opacity="0.2" stroke="#FAF6F0" stroke-width="4"/>
+  <rect x="583" y="320" width="79" height="67" rx="8" fill="#5D4037"/>
+  <rect x="583" y="265" width="79" height="60" fill="#EFE6DA" fill-opacity="0.9"/>
+  <circle cx="610" cy="295" r="7" fill="#2E7D32"/>
+  <circle cx="635" cy="308" r="7" fill="#2E7D32"/>
+  <circle cx="622" cy="280" r="7" fill="#2E7D32"/>
+</svg>

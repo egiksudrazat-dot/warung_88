@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Booking Meja — WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-w88 sticky-top no-print">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="assets/images/logo-warung88.svg" alt="Logo Warung 88" width="38" height="38">
+            <div>
+                <span class="d-block lh-1 fs-5">WARUNG 88</span>
+                <small style="font-size: 0.68rem; color: #FFCC80; letter-spacing: 1px;">KULINER JAWA MODERN</small>
+            </div>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#menu">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">Area Tempat</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="booking.html">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" id="navAuthArea">
+                <a href="login.html" class="btn btn-sm btn-outline-light rounded-3 px-3">Login</a>
+                <a href="register.html" class="btn btn-sm btn-w88 px-3">Daftar</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="mb-4">
+        <span class="text-uppercase fw-bold small" style="color: var(--w88-orange); letter-spacing: 1.5px;">Reservasi Online</span>
+        <h1 class="fw-bold mt-1 mb-1">Formulir Booking Tempat Makan</h1>
+        <p class="text-muted mb-0">Lengkapi jadwal kunjungan Anda dan klik meja berwarna hijau pada denah untuk memesan.</p>
+    </div>
+
+    <div id="flashArea"></div>
+    <div id="errorArea"></div>
+
+    <form id="formBooking">
+        <input type="hidden" name="id_meja" id="selectedMejaInput" value="">
+
+        <div class="row g-4">
+            <!-- Kolom Kiri: Data Reservasi -->
+            <div class="col-lg-5">
+                <div class="card-w88-static p-4 wood-top-accent h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-journal-text text-warning me-2"></i>Data Reservasi</h5>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">ID Booking Otomatis</label>
+                        <input type="text" id="previewBookingCode" class="form-control bg-light fw-bold" value="W88-20261212-0004" readonly>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nama Customer</label>
+                        <input type="text" id="namaCustomer" name="nama_customer" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nomor Telepon / WhatsApp</label>
+                        <input type="text" id="noTelepon" name="no_telepon" class="form-control" required>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Tanggal Booking</label>
+                            <input type="date" name="tanggal_booking" id="bookingTanggal" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Jumlah Pengunjung</label>
+                            <input type="number" name="jumlah_pengunjung" id="bookingJumlahTamu" class="form-control" required min="1" max="12" value="2">
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Jam Mulai</label>
+                            <input type="time" name="jam_mulai" id="bookingJamMulai" class="form-control" required min="09:00" max="22:00" value="18:00">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Jam Selesai</label>
+                            <input type="time" name="jam_selesai" id="bookingJamSelesai" class="form-control" required min="10:00" max="23:00" value="20:00">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Pilihan Area Tempat</label>
+                        <select name="id_area" id="bookingArea" class="form-select" required>
+                            <option value="1">Area Aula (Mulai Rp 50.000)</option>
+                            <option value="2">Area Lesehan (Mulai Rp 75.000)</option>
+                            <option value="3">Area VIP (Mulai Rp 150.000)</option>
+                            <option value="4">Area Outdoor (Mulai Rp 50.000)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Catatan Tambahan</label>
+                        <textarea id="bookingCatatan" name="catatan" class="form-control" rows="2" placeholder="Contoh: Kursi bayi, dekorasi ulang tahun, meja tenang..."></textarea>
+                    </div>
+
+                    <div class="p-3 rounded-3 border mb-3" style="background-color: var(--w88-cream);">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold">Total Biaya Reservasi:</span>
+                            <span id="bookingTotalHarga" class="fs-5 fw-bold" style="color: var(--w88-orange);">Rp 0</span>
+                        </div>
+                        <small class="text-muted d-block mt-1">*Biaya reservasi mengamankan meja pilihan Anda dan diperhitungkan pada transaksi.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-w88 w-100 py-2">
+                        <i class="bi bi-check2-circle me-1"></i>Konfirmasi &amp; Lanjut Pembayaran
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Denah Seat Layout Interaktif -->
+            <div class="col-lg-7">
+                <div class="card-w88-static p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-grid-3x3-gap-fill text-warning me-2"></i>Denah Pemilihan Meja &amp; Kursi</h5>
+                        <button type="button" id="btnRefreshDenah" class="btn btn-sm btn-outline-wood">
+                            <i class="bi bi-arrow-clockwise me-1"></i>Cek Ketersediaan
+                        </button>
+                    </div>
+
+                    <div class="seat-legend mb-3">
+                        <span class="legend-item"><span class="legend-dot tersedia"></span> Hijau: Tersedia</span>
+                        <span class="legend-item"><span class="legend-dot dibooking"></span> Merah: Sudah dibooking</span>
+                        <span class="legend-item"><span class="legend-dot dipilih"></span> Orange: Sedang dipilih</span>
+                        <span class="legend-item"><span class="legend-dot tidak-tersedia"></span> Abu-abu: Tidak tersedia</span>
+                    </div>
+
+                    <div class="seat-map-stage mb-3">
+                        <div id="bookingLandmark" class="stage-landmark">Memuat Denah Area...</div>
+                        <div id="bookingSeatGrid"></div>
+                    </div>
+
+                    <div id="bookingSeatSummary" class="p-3 rounded-3 border bg-white">
+                        <span class="text-muted">Belum ada meja dipilih. Silakan klik meja berwarna <strong>hijau</strong> pada denah.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<footer class="footer-w88 mt-auto pt-5 pb-4 no-print">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="assets/images/logo-warung88.svg" alt="Logo Warung 88" width="42" height="42">
+                    <div>
+                        <h5 class="text-white mb-0 font-heritage">WARUNG 88</h5>
+                        <small style="color: #FFCC80;">Cita Rasa Jawa, Nuansa Modern</small>
+                    </div>
+                </div>
+                <p class="small mb-0 opacity-75">
+                    Menghadirkan kehangatan kuliner tradisional Jawa dalam ruang makan pendopo kayu jati, lesehan nyaman, area VIP, dan taman outdoor asri.
+                </p>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
+                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
+                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mt-2">
+                        <a href="admin/login.html" class="small text-decoration-none">
+                            <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+            <span>&copy; 2026 WARUNG 88. Hak Cipta Dilindungi.</span>
+            <span>Sistem Reservasi Tempat Makan Tradisional Jawa Modern</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/seat-layout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const customer = W88.requireCustomerLogin('', 'booking.html' + window.location.search);
+    if (!customer) return;
+
+    W88.syncPublicNavbar('');
+    W88.renderFlash('flashArea');
+
+    const db = W88.getDb();
+    const areas = db.areas.slice().sort((a, b) => a.id_area - b.id_area);
+    const today = W88.localDateStr(0);
+
+    const areaEl = document.getElementById('bookingArea');
+    const tglEl = document.getElementById('bookingTanggal');
+    const mulaiEl = document.getElementById('bookingJamMulai');
+    const selesaiEl = document.getElementById('bookingJamSelesai');
+    const refreshBtn = document.getElementById('btnRefreshDenah');
+    const namaEl = document.getElementById('namaCustomer');
+    const telpEl = document.getElementById('noTelepon');
+    const jumlahEl = document.getElementById('bookingJumlahTamu');
+    const previewEl = document.getElementById('previewBookingCode');
+
+    const qAreaId = parseInt(W88.getQueryParam('id_area') || '', 10) || (areas[0] ? areas[0].id_area : 1);
+    const qMejaId = parseInt(W88.getQueryParam('id_meja') || '', 10) || 0;
+    const qTanggal = W88.getQueryParam('tanggal') || today;
+    const qMulai = W88.getQueryParam('jam_mulai') || '18:00';
+    const qSelesai = W88.getQueryParam('jam_selesai') || '20:00';
+
+    areaEl.innerHTML = areas.map(a =>
+        `<option value="${a.id_area}" ${Number(a.id_area) === qAreaId ? 'selected' : ''}>${W88.escapeHtml(a.nama_area)} (Mulai ${W88.formatRupiah(W88.getHargaReservasiArea(a.nama_area, 4))})</option>`
+    ).join('');
+
+    namaEl.value = customer.nama_customer;
+    telpEl.value = customer.no_telepon;
+    tglEl.min = today;
+    tglEl.value = qTanggal;
+    mulaiEl.value = qMulai;
+    selesaiEl.value = qSelesai;
+    document.getElementById('selectedMejaInput').value = qMejaId || '';
+
+    const nextBookingId = W88.nextId(db.bookings, 'id_booking');
+    const updatePreviewCode = () => {
+        previewEl.value = W88.formatKodeBooking(nextBookingId, tglEl.value || today);
+    };
+    updatePreviewCode();
+
+    const seatLayout = new Warung88SeatLayout({
+        containerId: 'bookingSeatGrid',
+        landmarkId: 'bookingLandmark',
+        selectedInputId: 'selectedMejaInput',
+        summaryId: 'bookingSeatSummary',
+        priceId: 'bookingTotalHarga',
+        guestInputId: 'bookingJumlahTamu',
+        initialMejaId: qMejaId
+    });
+
+    const reloadDenah = () => {
+        updatePreviewCode();
+        seatLayout.load(areaEl.value, tglEl.value, mulaiEl.value, selesaiEl.value);
+    };
+
+    areaEl.addEventListener('change', () => {
+        document.getElementById('selectedMejaInput').value = '';
+        seatLayout.selectedMejaId = '';
+        reloadDenah();
+    });
+    tglEl.addEventListener('change', reloadDenah);
+    mulaiEl.addEventListener('change', reloadDenah);
+    selesaiEl.addEventListener('change', reloadDenah);
+    refreshBtn.addEventListener('click', reloadDenah);
+
+    document.getElementById('formBooking').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const namaInput = namaEl.value.trim();
+        const telpInput = telpEl.value.trim();
+        const tanggal = tglEl.value;
+        const jamMulai = mulaiEl.value;
+        const jamSelesai = selesaiEl.value;
+        const jumlahTamu = parseInt(jumlahEl.value, 10) || 0;
+        const selectedAreaId = parseInt(areaEl.value, 10) || 0;
+        const selectedMejaId = parseInt(document.getElementById('selectedMejaInput').value, 10) || 0;
+        const catatan = document.getElementById('bookingCatatan').value.trim();
+
+        const errors = [];
+        if (!namaInput || !telpInput) errors.push('Nama customer dan nomor telepon wajib diisi.');
+        if (!tanggal || tanggal < today) errors.push(`Tanggal booking minimal hari ini (${W88.formatTanggalIndo(today)}).`);
+        if (!jamMulai || !jamSelesai || jamSelesai <= jamMulai) errors.push('Jam selesai harus lebih besar dari jam mulai.');
+        if (jamMulai < '09:00' || jamSelesai > '23:00') errors.push('Jam reservasi harus berada dalam jam operasional (09.00 - 23.00 WIB).');
+        if (selectedMejaId <= 0) errors.push('Silakan pilih nomor meja atau tempat duduk pada denah visual.');
+        if (jumlahTamu < 1) errors.push('Jumlah pengunjung minimal 1 orang.');
+
+        const currentDb = W88.getDb();
+        const meja = currentDb.meja.find(m => Number(m.id_meja) === selectedMejaId);
+        const area = meja ? currentDb.areas.find(a => Number(a.id_area) === Number(meja.id_area)) : null;
+
+        if (!errors.length) {
+            if (!meja || !area) {
+                errors.push('Meja yang dipilih tidak ditemukan.');
+            } else if (Number(meja.id_area) !== selectedAreaId) {
+                errors.push('Meja tidak sesuai dengan area yang dipilih.');
+            } else if (jumlahTamu > Number(meja.kapasitas)) {
+                errors.push(`Jumlah pengunjung (${jumlahTamu} orang) melebihi kapasitas meja ${meja.nomor_meja} (maksimal ${meja.kapasitas} orang).`);
+            } else if (!W88.isMejaAvailable(selectedMejaId, tanggal, jamMulai, jamSelesai)) {
+                errors.push(`Maaf, meja ${meja.nomor_meja} sudah dipesan atau tidak tersedia pada tanggal dan jam tersebut. Silakan pilih meja lain.`);
+            }
+        }
+
+        if (errors.length) {
+            W88.showInlineAlert('errorArea', 'danger', errors);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        // Update nama/telp customer bila berubah
+        const custRecord = currentDb.customers.find(c => Number(c.id_customer) === Number(customer.id_customer));
+        if (custRecord) {
+            custRecord.nama_customer = namaInput;
+            custRecord.no_telepon = telpInput;
+            const sess = W88.getSession();
+            sess.customer_nama = namaInput;
+            W88.saveSession(sess);
+        }
+
+        const totalHarga = W88.getHargaReservasiArea(area.nama_area, meja.kapasitas);
+        const newBookingId = W88.nextId(currentDb.bookings, 'id_booking');
+        const newPayId = W88.nextId(currentDb.pembayaran, 'id_pembayaran');
+        const randHex = Math.floor(1000 + Math.random() * 9000).toString(16).toUpperCase();
+        const kodeTransaksi = `TRX-W88-${tanggal.replace(/-/g, '')}-${randHex}`;
+
+        currentDb.bookings.push({
+            id_booking: newBookingId,
+            id_customer: customer.id_customer,
+            id_meja: selectedMejaId,
+            tanggal_booking: tanggal,
+            jam_mulai: `${jamMulai}:00`,
+            jam_selesai: `${jamSelesai}:00`,
+            jumlah_pengunjung: jumlahTamu,
+            catatan,
+            total_harga: totalHarga,
+            status_booking: 'Menunggu Pembayaran',
+        });
+
+        currentDb.pembayaran.push({
+            id_pembayaran: newPayId,
+            id_booking: newBookingId,
+            metode_pembayaran: 'Transfer Bank',
+            tanggal_pembayaran: null,
+            jumlah_bayar: totalHarga,
+            bukti_pembayaran: null,
+            status_pembayaran: 'Belum Dibayar',
+            kode_transaksi: kodeTransaksi,
+        });
+
+        W88.saveDb(currentDb);
+        W88.setFlash('success', `Reservasi ${W88.formatKodeBooking(newBookingId, tanggal)} berhasil dibuat! Silakan lanjutkan pembayaran.`);
+        window.location.href = `pembayaran.html?id_booking=${newBookingId}`;
+    });
+
+    reloadDenah();
+});
+</script>
+</body>
+</html>

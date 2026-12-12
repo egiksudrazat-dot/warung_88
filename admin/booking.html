@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Reservasi — Admin WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg">
+
+<nav class="navbar navbar-dark navbar-w88 px-3 no-print">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="34" height="34">
+            <span>WARUNG 88 <small class="text-warning fs-6 fw-normal">| Admin</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 text-light small">
+            <span class="d-none d-md-inline" id="adminNavUser">
+                <i class="bi bi-person-badge text-warning me-1"></i>Admin
+            </span>
+            <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">Lihat Web</a>
+            <a href="login.html" id="btnAdminLogout" class="btn btn-sm btn-w88">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 col-md-3 p-3 sidebar-w88 no-print">
+            <div class="small text-uppercase text-warning fw-bold mb-2 px-2" style="letter-spacing:1px;">Menu Pengelola</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="booking.html">
+                        <i class="bi bi-calendar2-check me-2"></i>Daftar Reservasi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pembayaran.html">
+                        <i class="bi bi-cash-coin me-2"></i>Pembayaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">
+                        <i class="bi bi-houses me-2"></i>Data Area
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="meja.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Meja &amp; Kursi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="customer.html">
+                        <i class="bi bi-people me-2"></i>Data Customer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan &amp; Cetak
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <main class="col-lg-10 col-md-9 p-4">
+            <div class="no-print" id="adminFlash"></div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Daftar Reservasi</h2>
+                    <small class="text-muted">Kelola status reservasi dan pantau jadwal penggunaan meja Warung 88.</small>
+                </div>
+            </div>
+
+            <div class="card-w88-static p-3 mb-3">
+                <form class="row g-2 align-items-end" id="filterBookingForm">
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Filter Tanggal</label>
+                        <input type="date" id="filterTanggal" class="form-control">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small fw-semibold">Filter Status</label>
+                        <select id="filterStatus" class="form-select">
+                            <option value="">-- Semua Status --</option>
+                            <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                            <option value="Dikonfirmasi">Dikonfirmasi</option>
+                            <option value="Selesai">Selesai</option>
+                            <option value="Dibatalkan">Dibatalkan</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-wood">Terapkan Filter</button>
+                        <a href="booking.html" class="btn btn-outline-secondary">Reset</a>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-w88-static p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID Booking</th>
+                                <th>Customer</th>
+                                <th>Jadwal</th>
+                                <th>Area &amp; Meja</th>
+                                <th>Total</th>
+                                <th>Status Bayar</th>
+                                <th>Ubah Status Booking</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminBookingTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const admin = W88.syncAdminHeader();
+    if (!admin) return;
+
+    const statuses = ['Menunggu Pembayaran', 'Menunggu Konfirmasi', 'Dikonfirmasi', 'Selesai', 'Dibatalkan'];
+    const filterTglEl = document.getElementById('filterTanggal');
+    const filterStEl = document.getElementById('filterStatus');
+
+    filterTglEl.value = W88.getQueryParam('tanggal') || '';
+    filterStEl.value = W88.getQueryParam('status') || '';
+
+    const renderTable = () => {
+        const fTgl = filterTglEl.value;
+        const fSt = filterStEl.value;
+        const bookings = W88.getEnrichedBookings()
+            .filter(b => (!fTgl || b.tanggal_booking === fTgl) && (!fSt || b.status_booking === fSt))
+            .sort((a, b) => b.id_booking - a.id_booking);
+
+        const tbody = document.getElementById('adminBookingTableBody');
+        if (!bookings.length) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">Tidak ada data reservasi yang cocok.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = bookings.map(b => `
+            <tr>
+                <td>
+                    <div class="fw-bold">${W88.escapeHtml(W88.formatKodeBooking(b.id_booking, b.tanggal_booking))}</div>
+                    <small class="text-muted">${Number(b.jumlah_pengunjung)} Orang</small>
+                </td>
+                <td>
+                    <div class="fw-semibold">${W88.escapeHtml(b.nama_customer)}</div>
+                    <small class="text-muted">${W88.escapeHtml(b.no_telepon)}</small>
+                </td>
+                <td>
+                    <div>${W88.escapeHtml(W88.formatTanggalIndo(b.tanggal_booking))}</div>
+                    <small class="text-muted">${W88.escapeHtml(b.jam_mulai.slice(0, 5))} - ${W88.escapeHtml(b.jam_selesai.slice(0, 5))}</small>
+                </td>
+                <td>
+                    <div>${W88.escapeHtml(b.nama_area)}</div>
+                    <small class="text-muted">Meja ${W88.escapeHtml(b.nomor_meja)}</small>
+                </td>
+                <td class="fw-semibold">${W88.formatRupiah(b.total_harga)}</td>
+                <td>${W88.badgeStatusPembayaran(b.status_pembayaran || 'Belum Dibayar')}</td>
+                <td>
+                    <div class="d-flex gap-1">
+                        <select class="form-select form-select-sm status-select" data-id="${b.id_booking}" style="min-width: 165px;">
+                            ${statuses.map(st => `<option value="${W88.escapeHtml(st)}" ${b.status_booking === st ? 'selected' : ''}>${W88.escapeHtml(st)}</option>`).join('')}
+                        </select>
+                        <button type="button" class="btn btn-sm btn-w88 btn-save-status" data-id="${b.id_booking}">Simpan</button>
+                    </div>
+                </td>
+                <td>
+                    <div class="d-flex gap-1">
+                        <a href="../invoice.html?id_booking=${b.id_booking}" class="btn btn-sm btn-outline-wood" title="Invoice">
+                            <i class="bi bi-receipt"></i>
+                        </a>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-del-booking" data-id="${b.id_booking}"><i class="bi bi-trash"></i></button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.btn-save-status').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id, 10);
+                const sel = tbody.querySelector(`.status-select[data-id="${id}"]`);
+                const status = sel ? sel.value : '';
+                if (!statuses.includes(status)) return;
+                const db = W88.getDb();
+                const rec = db.bookings.find(x => Number(x.id_booking) === id);
+                if (rec) {
+                    rec.status_booking = status;
+                    W88.saveDb(db);
+                    W88.showInlineAlert('adminFlash', 'success', 'Status reservasi berhasil diperbarui.');
+                    renderTable();
+                }
+            });
+        });
+
+        tbody.querySelectorAll('.btn-del-booking').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Hapus data reservasi ini?')) return;
+                const id = parseInt(btn.dataset.id, 10);
+                const db = W88.getDb();
+                db.bookings = db.bookings.filter(x => Number(x.id_booking) !== id);
+                db.pembayaran = db.pembayaran.filter(p => Number(p.id_booking) !== id);
+                W88.saveDb(db);
+                W88.showInlineAlert('adminFlash', 'success', 'Data reservasi berhasil dihapus.');
+                renderTable();
+            });
+        });
+    };
+
+    document.getElementById('filterBookingForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderTable();
+    });
+
+    renderTable();
+});
+</script>
+</body>
+</html>

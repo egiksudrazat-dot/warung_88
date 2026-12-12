@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Reservasi — WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-w88 sticky-top no-print">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="assets/images/logo-warung88.svg" alt="Logo Warung 88" width="38" height="38">
+            <div>
+                <span class="d-block lh-1 fs-5">WARUNG 88</span>
+                <small style="font-size: 0.68rem; color: #FFCC80; letter-spacing: 1px;">KULINER JAWA MODERN</small>
+            </div>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#menu">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">Area Tempat</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="booking.html">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#tentang">Tentang Kami</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" id="navAuthArea">
+                <a href="login.html" class="btn btn-sm btn-outline-light rounded-3 px-3">Login</a>
+                <a href="register.html" class="btn btn-sm btn-w88 px-3">Daftar</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <div>
+            <span class="text-uppercase fw-bold small" style="color: var(--w88-orange); letter-spacing: 1.5px;">Kasir &amp; Pembayaran</span>
+            <h1 class="fw-bold mt-1 mb-0">Pembayaran Reservasi</h1>
+        </div>
+        <a id="btnLihatInvoice" href="invoice.html" class="btn btn-outline-wood">
+            <i class="bi bi-receipt me-1"></i>Lihat Invoice
+        </a>
+    </div>
+
+    <div id="flashArea"></div>
+    <div id="errorArea"></div>
+
+    <div class="row g-4" id="paymentContent">
+        <!-- Rincian Pesanan -->
+        <div class="col-lg-5">
+            <div class="card-w88-static p-4 wood-top-accent h-100">
+                <h5 class="fw-bold mb-3"><i class="bi bi-card-checklist text-warning me-2"></i>Rincian Pesanan</h5>
+                <table class="table table-sm table-borderless mb-3">
+                    <tr>
+                        <td class="text-muted">ID Booking</td>
+                        <td class="fw-bold text-end" id="payKodeBooking">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Kode Transaksi</td>
+                        <td class="text-end"><code id="payKodeTransaksi">-</code></td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Customer</td>
+                        <td class="fw-semibold text-end" id="payCustomer">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Tanggal</td>
+                        <td class="text-end" id="payTanggal">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Jam Kunjungan</td>
+                        <td class="text-end" id="payJam">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Area &amp; Meja</td>
+                        <td class="fw-semibold text-end" id="payAreaMeja">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Jumlah Pengunjung</td>
+                        <td class="text-end" id="payTamu">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Status Booking</td>
+                        <td class="text-end" id="payStatusBooking">-</td>
+                    </tr>
+                    <tr>
+                        <td class="text-muted">Status Pembayaran</td>
+                        <td class="text-end" id="payStatusBayar">-</td>
+                    </tr>
+                </table>
+
+                <div class="p-3 rounded-3 border" style="background-color: var(--w88-cream);">
+                    <div class="d-flex justify-content-between small text-muted mb-1">
+                        <span>Biaya Reservasi Tempat</span>
+                        <span id="payHargaBase">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                        <span class="fw-bold">Total Pembayaran</span>
+                        <span id="payTotal" class="fs-4 fw-bold" style="color: var(--w88-orange);">Rp 0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Metode Pembayaran -->
+        <div class="col-lg-7">
+            <div class="card-w88-static p-4 h-100" id="paymentMethodCard">
+                <h5 class="fw-bold mb-3"><i class="bi bi-wallet2 text-warning me-2"></i>Pilih Metode Pembayaran</h5>
+
+                <div id="paymentActionBody"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer-w88 mt-auto pt-5 pb-4 no-print">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="assets/images/logo-warung88.svg" alt="Logo Warung 88" width="42" height="42">
+                    <div>
+                        <h5 class="text-white mb-0 font-heritage">WARUNG 88</h5>
+                        <small style="color: #FFCC80;">Cita Rasa Jawa, Nuansa Modern</small>
+                    </div>
+                </div>
+                <p class="small mb-0 opacity-75">
+                    Menghadirkan kehangatan kuliner tradisional Jawa dalam ruang makan pendopo kayu jati, lesehan nyaman, area VIP, dan taman outdoor asri.
+                </p>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
+                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
+                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mt-2">
+                        <a href="admin/login.html" class="small text-decoration-none">
+                            <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+            <span>&copy; 2026 WARUNG 88. Hak Cipta Dilindungi.</span>
+            <span>Sistem Reservasi Tempat Makan Tradisional Jawa Modern</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const customer = W88.requireCustomerLogin('', 'pembayaran.html' + window.location.search);
+    if (!customer) return;
+
+    W88.syncPublicNavbar('');
+    W88.renderFlash('flashArea');
+
+    const idBooking = parseInt(W88.getQueryParam('id_booking') || '', 10) || 0;
+    if (idBooking <= 0) {
+        W88.setFlash('danger', 'ID Booking tidak valid.');
+        window.location.href = 'customer/riwayat_booking.html';
+        return;
+    }
+
+    const data = W88.getEnrichedBookings().find(
+        b => Number(b.id_booking) === idBooking && Number(b.id_customer) === Number(customer.id_customer)
+    );
+    if (!data) {
+        W88.setFlash('danger', 'Data reservasi tidak ditemukan.');
+        window.location.href = 'customer/riwayat_booking.html';
+        return;
+    }
+
+    const kodeBooking = W88.formatKodeBooking(data.id_booking, data.tanggal_booking);
+    document.title = `Pembayaran Reservasi ${kodeBooking} — WARUNG 88`;
+    document.getElementById('btnLihatInvoice').href = `invoice.html?id_booking=${idBooking}`;
+
+    document.getElementById('payKodeBooking').textContent = kodeBooking;
+    document.getElementById('payKodeTransaksi').textContent = data.kode_transaksi;
+    document.getElementById('payCustomer').textContent = data.nama_customer;
+    document.getElementById('payTanggal').textContent = W88.formatTanggalIndo(data.tanggal_booking);
+    document.getElementById('payJam').textContent = `${data.jam_mulai.slice(0, 5)} - ${data.jam_selesai.slice(0, 5)} WIB`;
+    document.getElementById('payAreaMeja').textContent = `${data.nama_area} (${data.nomor_meja})`;
+    document.getElementById('payTamu').textContent = `${data.jumlah_pengunjung} Orang`;
+    document.getElementById('payStatusBooking').innerHTML = W88.badgeStatusBooking(data.status_booking);
+    document.getElementById('payStatusBayar').innerHTML = W88.badgeStatusPembayaran(data.status_pembayaran);
+    document.getElementById('payHargaBase').textContent = W88.formatRupiah(data.total_harga);
+    document.getElementById('payTotal').textContent = W88.formatRupiah(data.jumlah_bayar || data.total_harga);
+
+    const bodyEl = document.getElementById('paymentActionBody');
+
+    if (data.status_pembayaran === 'Berhasil Dibayar') {
+        bodyEl.innerHTML = `
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle-fill me-2"></i>Pembayaran telah <strong>Berhasil Dibayar</strong> dan dikonfirmasi. Anda dapat langsung mencetak bukti reservasi.
+            </div>
+            <a href="invoice.html?id_booking=${idBooking}" class="btn btn-w88">
+                <i class="bi bi-printer me-1"></i>Cetak Bukti &amp; Invoice
+            </a>
+        `;
+        return;
+    }
+
+    if (data.status_booking === 'Dibatalkan') {
+        bodyEl.innerHTML = '<div class="alert alert-danger">Reservasi ini telah dibatalkan.</div>';
+        return;
+    }
+
+    const metodeList = [
+        ['Transfer Bank', 'bi-bank', 'BCA 880-123-4567 / Mandiri 137-00-8880088 a.n. WARUNG 88'],
+        ['QRIS', 'bi-qr-code-scan', 'Scan QRIS Warung 88 di meja kasir / gambar QRIS resmi lalu unggah bukti'],
+        ['E-Wallet', 'bi-phone', 'GoPay / OVO / DANA / ShopeePay ke 0812-8888-0088 a.n. WARUNG 88'],
+        ['Pembayaran di tempat (Cash)', 'bi-cash-stack', 'Bayar langsung di kasir Warung 88 saat tiba (dikonfirmasi Admin)'],
+    ];
+    const currentMetode = data.metode_pembayaran || 'Transfer Bank';
+
+    bodyEl.innerHTML = `
+        <div class="p-3 rounded-4 border mb-4" style="background-color: #FFF9F2; border-color: #FFCC80 !important;">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                <div>
+                    <h6 class="fw-bold mb-1"><i class="bi bi-shield-check text-success me-1"></i>Pembayaran Manual / Konfirmasi Kasir</h6>
+                    <p class="small text-muted mb-0">
+                        Pilih metode pembayaran di bawah. Untuk Transfer Bank, QRIS, dan E-Wallet, unggah bukti transfer agar status diperbarui menjadi <strong>Menunggu Konfirmasi</strong> Admin.
+                    </p>
+                </div>
+                <span class="badge bg-secondary">Mode Statis</span>
+            </div>
+        </div>
+
+        <form id="formPembayaran">
+            <div class="row g-2 mb-3">
+                ${metodeList.map(([mVal, mIcon, mDesc], idx) => `
+                    <div class="col-md-6">
+                        <label class="d-block p-3 rounded-3 border h-100 metode-card" style="cursor:pointer;">
+                            <div class="form-check">
+                                <input class="form-check-input metode-radio" type="radio" name="metode_pembayaran"
+                                       id="metode${idx}" value="${W88.escapeHtml(mVal)}" ${currentMetode === mVal ? 'checked' : ''}>
+                                <span class="fw-bold"><i class="bi ${mIcon} text-warning me-1"></i>${W88.escapeHtml(mVal)}</span>
+                            </div>
+                            <small class="text-muted d-block mt-1 ps-4">${W88.escapeHtml(mDesc)}</small>
+                        </label>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div id="uploadBuktiGroup" class="mb-3 p-3 rounded-3 border bg-light">
+                <label class="form-label fw-semibold">Unggah Bukti Pembayaran (JPG / PNG / WEBP, maks. 2MB)</label>
+                <input type="file" name="bukti_pembayaran" id="inputBukti" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                <small class="text-muted d-block mt-1">
+                    Setelah bukti dikirim, status pembayaran menjadi <strong>Menunggu Konfirmasi</strong> hingga diverifikasi oleh Admin Warung 88.
+                </small>
+            </div>
+
+            <button type="submit" class="btn btn-wood w-100 py-2">
+                <i class="bi bi-send-check me-1"></i>Kirim Konfirmasi Pembayaran
+            </button>
+        </form>
+    `;
+
+    const radios = document.querySelectorAll('.metode-radio');
+    const uploadGroup = document.getElementById('uploadBuktiGroup');
+    const inputBukti = document.getElementById('inputBukti');
+
+    const toggleUpload = () => {
+        const checked = document.querySelector('.metode-radio:checked');
+        if (!uploadGroup || !checked) return;
+        const isCash = checked.value === 'Pembayaran di tempat (Cash)';
+        uploadGroup.style.display = isCash ? 'none' : 'block';
+        if (inputBukti) inputBukti.required = !isCash;
+    };
+
+    radios.forEach(r => r.addEventListener('change', toggleUpload));
+    toggleUpload();
+
+    document.getElementById('formPembayaran').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const checked = document.querySelector('.metode-radio:checked');
+        const metode = checked ? checked.value : '';
+        const allowed = ['Transfer Bank', 'QRIS', 'E-Wallet', 'Pembayaran di tempat (Cash)'];
+
+        if (!allowed.includes(metode)) {
+            W88.showInlineAlert('errorArea', 'danger', 'Pilih metode pembayaran yang valid.');
+            return;
+        }
+
+        const db = W88.getDb();
+        const bookingRec = db.bookings.find(b => Number(b.id_booking) === idBooking);
+        const payRec = db.pembayaran.find(p => Number(p.id_booking) === idBooking);
+        if (!bookingRec || !payRec) {
+            W88.showInlineAlert('errorArea', 'danger', 'Data transaksi tidak ditemukan.');
+            return;
+        }
+
+        if (metode === 'Pembayaran di tempat (Cash)') {
+            payRec.metode_pembayaran = metode;
+            payRec.status_pembayaran = 'Belum Dibayar';
+            bookingRec.status_booking = 'Menunggu Konfirmasi';
+            W88.saveDb(db);
+            W88.setFlash('info', 'Metode Pembayaran di Tempat (Cash) dipilih. Silakan lakukan pembayaran di kasir Warung 88 saat kedatangan.');
+            window.location.href = `invoice.html?id_booking=${idBooking}`;
+            return;
+        }
+
+        const file = inputBukti?.files?.[0];
+        try {
+            const dataUrl = await W88.readImageAsDataUrl(file);
+            payRec.metode_pembayaran = metode;
+            payRec.tanggal_pembayaran = W88.nowDateTimeStr();
+            payRec.bukti_pembayaran = dataUrl;
+            payRec.status_pembayaran = 'Menunggu Konfirmasi';
+            bookingRec.status_booking = 'Menunggu Konfirmasi';
+            W88.saveDb(db);
+            W88.setFlash('success', 'Bukti pembayaran berhasil diunggah! Status saat ini: Menunggu Konfirmasi Admin.');
+            window.location.href = `invoice.html?id_booking=${idBooking}`;
+        } catch (err) {
+            W88.showInlineAlert('errorArea', 'danger', err.message);
+        }
+    });
+});
+</script>
+</body>
+</html>

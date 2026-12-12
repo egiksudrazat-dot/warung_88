@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Data Customer — Admin WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg">
+
+<nav class="navbar navbar-dark navbar-w88 px-3 no-print">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="34" height="34">
+            <span>WARUNG 88 <small class="text-warning fs-6 fw-normal">| Admin</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 text-light small">
+            <span class="d-none d-md-inline" id="adminNavUser">
+                <i class="bi bi-person-badge text-warning me-1"></i>Admin
+            </span>
+            <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">Lihat Web</a>
+            <a href="login.html" id="btnAdminLogout" class="btn btn-sm btn-w88">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 col-md-3 p-3 sidebar-w88 no-print">
+            <div class="small text-uppercase text-warning fw-bold mb-2 px-2" style="letter-spacing:1px;">Menu Pengelola</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html">
+                        <i class="bi bi-calendar2-check me-2"></i>Daftar Reservasi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pembayaran.html">
+                        <i class="bi bi-cash-coin me-2"></i>Pembayaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">
+                        <i class="bi bi-houses me-2"></i>Data Area
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="meja.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Meja &amp; Kursi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="customer.html">
+                        <i class="bi bi-people me-2"></i>Data Customer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan &amp; Cetak
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <main class="col-lg-10 col-md-9 p-4">
+            <div class="no-print" id="adminFlash"></div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Kelola Data Customer</h2>
+                    <small class="text-muted">Tambah, ubah, cari, dan hapus data pelanggan Warung 88.</small>
+                </div>
+                <button class="btn btn-w88" data-bs-toggle="modal" data-bs-target="#modalAddCustomer">
+                    <i class="bi bi-person-plus me-1"></i>Tambah Customer
+                </button>
+            </div>
+
+            <div class="card-w88-static p-3 mb-3">
+                <form class="row g-2" id="searchCustForm">
+                    <div class="col-md-5">
+                        <input type="text" id="searchCustQuery" class="form-control" placeholder="Cari nama, email, atau nomor telepon...">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-wood"><i class="bi bi-search me-1"></i>Cari</button>
+                        <button type="button" id="btnResetCustSearch" class="btn btn-outline-secondary d-none">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card-w88-static p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Customer</th>
+                                <th>Email</th>
+                                <th>No. Telepon</th>
+                                <th>Alamat</th>
+                                <th>Tgl Daftar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCustTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal Edit Customer -->
+            <div class="modal fade" id="modalEditCustomer" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="formEditCustomer">
+                            <input type="hidden" id="editCustId">
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold">Edit Customer</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Nama Customer</label>
+                                    <input type="text" id="editCustNama" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Email</label>
+                                    <input type="email" id="editCustEmail" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">No. Telepon</label>
+                                    <input type="text" id="editCustTelp" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Alamat</label>
+                                    <textarea id="editCustAlamat" class="form-control" rows="2" required></textarea>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-semibold">Password Baru (Opsional)</label>
+                                    <input type="password" id="editCustPass" class="form-control" placeholder="Kosongkan jika tidak diganti">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-w88">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Tambah Customer -->
+            <div class="modal fade" id="modalAddCustomer" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="formAddCustomer">
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold">Tambah Customer Baru</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Nama Customer</label>
+                                    <input type="text" id="addCustNama" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Email</label>
+                                    <input type="email" id="addCustEmail" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">No. Telepon</label>
+                                    <input type="text" id="addCustTelp" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Alamat</label>
+                                    <textarea id="addCustAlamat" class="form-control" rows="2" required></textarea>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-semibold">Password</label>
+                                    <input type="password" id="addCustPass" class="form-control" required minlength="6">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-w88">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const admin = W88.syncAdminHeader();
+    if (!admin) return;
+
+    const searchEl = document.getElementById('searchCustQuery');
+    const resetBtn = document.getElementById('btnResetCustSearch');
+    const editModalEl = document.getElementById('modalEditCustomer');
+    const addModalEl = document.getElementById('modalAddCustomer');
+
+    const renderTable = () => {
+        const q = searchEl.value.trim().toLowerCase();
+        resetBtn.classList.toggle('d-none', !q);
+
+        const customers = W88.getDb().customers
+            .filter(c => !q ||
+                c.nama_customer.toLowerCase().includes(q) ||
+                c.email.toLowerCase().includes(q) ||
+                c.no_telepon.toLowerCase().includes(q)
+            )
+            .slice()
+            .sort((a, b) => b.id_customer - a.id_customer);
+
+        const tbody = document.getElementById('adminCustTableBody');
+        tbody.innerHTML = customers.map(c => `
+            <tr>
+                <td>#${Number(c.id_customer)}</td>
+                <td class="fw-bold">${W88.escapeHtml(c.nama_customer)}</td>
+                <td>${W88.escapeHtml(c.email)}</td>
+                <td>${W88.escapeHtml(c.no_telepon)}</td>
+                <td class="small">${W88.escapeHtml(c.alamat)}</td>
+                <td class="small text-muted">${W88.escapeHtml(W88.formatTanggalIndo(c.tanggal_daftar))}</td>
+                <td>
+                    <div class="d-flex gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-wood btn-edit-cust" data-id="${c.id_customer}">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-del-cust" data-id="${c.id_customer}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.btn-edit-cust').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id, 10);
+                const c = W88.getDb().customers.find(x => Number(x.id_customer) === id);
+                if (!c) return;
+                document.getElementById('editCustId').value = c.id_customer;
+                document.getElementById('editCustNama').value = c.nama_customer;
+                document.getElementById('editCustEmail').value = c.email;
+                document.getElementById('editCustTelp').value = c.no_telepon;
+                document.getElementById('editCustAlamat').value = c.alamat;
+                document.getElementById('editCustPass').value = '';
+                bootstrap.Modal.getOrCreateInstance(editModalEl).show();
+            });
+        });
+
+        tbody.querySelectorAll('.btn-del-cust').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Hapus customer ini?')) return;
+                const id = parseInt(btn.dataset.id, 10);
+                const db = W88.getDb();
+                if (db.bookings.some(b => Number(b.id_customer) === id)) {
+                    W88.showInlineAlert('adminFlash', 'danger', 'Customer tidak dapat dihapus karena masih memiliki riwayat booking.');
+                    return;
+                }
+                db.customers = db.customers.filter(c => Number(c.id_customer) !== id);
+                W88.saveDb(db);
+                W88.showInlineAlert('adminFlash', 'success', 'Data customer berhasil dihapus.');
+                renderTable();
+            });
+        });
+    };
+
+    document.getElementById('searchCustForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderTable();
+    });
+    resetBtn.addEventListener('click', () => {
+        searchEl.value = '';
+        renderTable();
+    });
+
+    document.getElementById('formAddCustomer').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('addCustNama').value.trim();
+        const email = document.getElementById('addCustEmail').value.trim();
+        const telp = document.getElementById('addCustTelp').value.trim();
+        const alamat = document.getElementById('addCustAlamat').value.trim();
+        const pass = document.getElementById('addCustPass').value;
+
+        if (!nama || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !telp || pass.length < 6) {
+            W88.showInlineAlert('adminFlash', 'danger', 'Pastikan nama, email valid, telepon, dan password (min. 6 karakter) diisi.');
+            return;
+        }
+        const db = W88.getDb();
+        if (db.customers.some(c => c.email.toLowerCase() === email.toLowerCase())) {
+            W88.showInlineAlert('adminFlash', 'danger', 'Email sudah terdaftar atau gagal menambah customer.');
+            return;
+        }
+        db.customers.push({
+            id_customer: W88.nextId(db.customers, 'id_customer'),
+            nama_customer: nama,
+            email,
+            password: pass,
+            no_telepon: telp,
+            alamat,
+            tanggal_daftar: W88.nowDateTimeStr(),
+        });
+        W88.saveDb(db);
+        bootstrap.Modal.getOrCreateInstance(addModalEl).hide();
+        document.getElementById('formAddCustomer').reset();
+        W88.showInlineAlert('adminFlash', 'success', 'Data customer berhasil ditambahkan.');
+        renderTable();
+    });
+
+    document.getElementById('formEditCustomer').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = parseInt(document.getElementById('editCustId').value, 10);
+        const nama = document.getElementById('editCustNama').value.trim();
+        const email = document.getElementById('editCustEmail').value.trim();
+        const telp = document.getElementById('editCustTelp').value.trim();
+        const alamat = document.getElementById('editCustAlamat').value.trim();
+        const pass = document.getElementById('editCustPass').value;
+
+        const db = W88.getDb();
+        if (db.customers.some(c => Number(c.id_customer) !== id && c.email.toLowerCase() === email.toLowerCase())) {
+            W88.showInlineAlert('adminFlash', 'danger', 'Gagal memperbarui customer (cek duplikasi email).');
+            return;
+        }
+        const cust = db.customers.find(c => Number(c.id_customer) === id);
+        if (!cust) return;
+        cust.nama_customer = nama;
+        cust.email = email;
+        cust.no_telepon = telp;
+        cust.alamat = alamat;
+        if (pass !== '') cust.password = pass;
+        W88.saveDb(db);
+        bootstrap.Modal.getOrCreateInstance(editModalEl).hide();
+        W88.showInlineAlert('adminFlash', 'success', 'Data customer berhasil diperbarui.');
+        renderTable();
+    });
+
+    renderTable();
+});
+</script>
+</body>
+</html>

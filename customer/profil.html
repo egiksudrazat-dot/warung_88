@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubah Profil Customer — WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-w88 sticky-top no-print">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Logo Warung 88" width="38" height="38">
+            <div>
+                <span class="d-block lh-1 fs-5">WARUNG 88</span>
+                <small style="font-size: 0.68rem; color: #FFCC80; letter-spacing: 1px;">KULINER JAWA MODERN</small>
+            </div>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#menu">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../area.html">Area Tempat</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../booking.html">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#tentang">Tentang Kami</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" id="navAuthArea">
+                <a href="../login.html" class="btn btn-sm btn-outline-light rounded-3 px-3">Login</a>
+                <a href="../register.html" class="btn btn-sm btn-w88 px-3">Daftar</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-3 mb-4 mb-lg-0 no-print">
+            <div class="card-w88-static p-3 wood-top-accent">
+                <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
+                    <div id="sidebarCustInitial" class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                         style="width: 44px; height: 44px; background: var(--w88-dark);">C</div>
+                    <div class="overflow-hidden">
+                        <div id="sidebarCustName" class="fw-bold text-truncate">Customer</div>
+                        <small id="sidebarCustEmail" class="text-muted text-truncate d-block"></small>
+                    </div>
+                </div>
+                <div class="nav flex-column nav-pills gap-1">
+                    <a class="nav-link text-dark" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                    <a class="nav-link text-dark" href="../area.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Lihat Daftar Area
+                    </a>
+                    <a class="nav-link text-dark" href="../booking.html">
+                        <i class="bi bi-calendar-plus me-2"></i>Booking Meja Baru
+                    </a>
+                    <a class="nav-link text-dark" href="riwayat_booking.html">
+                        <i class="bi bi-clock-history me-2"></i>Riwayat &amp; Pembayaran
+                    </a>
+                    <a class="nav-link active bg-dark text-warning" href="profil.html">
+                        <i class="bi bi-person-gear me-2"></i>Ubah Profil
+                    </a>
+                    <hr class="my-2">
+                    <a id="btnSidebarLogout" class="nav-link text-danger" href="../login.html">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card-w88-static p-4 wood-top-accent">
+                <h4 class="fw-bold mb-1">Ubah Profil Akun</h4>
+                <p class="small text-muted mb-4">Terdaftar sejak <span id="profilTglDaftar">-</span></p>
+
+                <div id="flashArea"></div>
+                <div id="errorArea"></div>
+
+                <form id="formProfil">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Nama Lengkap</label>
+                            <input type="text" id="profNama" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input type="email" id="profEmail" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">No. Telepon</label>
+                            <input type="text" id="profTelp" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Alamat</label>
+                            <input type="text" id="profAlamat" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <h6 class="fw-bold mb-2">Ganti Password (Opsional)</h6>
+                    <p class="small text-muted">Kosongkan kolom di bawah jika tidak ingin mengubah password.</p>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Password Baru</label>
+                            <input type="password" id="profPassBaru" class="form-control" minlength="6" placeholder="Min. 6 karakter">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Konfirmasi Password Baru</label>
+                            <input type="password" id="profPassKonf" class="form-control" minlength="6" placeholder="Ulangi password baru">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-w88 px-4">
+                        <i class="bi bi-save me-1"></i>Simpan Perubahan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer-w88 mt-auto pt-5 pb-4 no-print">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="../assets/images/logo-warung88.svg" alt="Logo Warung 88" width="42" height="42">
+                    <div>
+                        <h5 class="text-white mb-0 font-heritage">WARUNG 88</h5>
+                        <small style="color: #FFCC80;">Cita Rasa Jawa, Nuansa Modern</small>
+                    </div>
+                </div>
+                <p class="small mb-0 opacity-75">
+                    Menghadirkan kehangatan kuliner tradisional Jawa dalam ruang makan pendopo kayu jati, lesehan nyaman, area VIP, dan taman outdoor asri.
+                </p>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
+                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
+                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mt-2">
+                        <a href="../admin/login.html" class="small text-decoration-none">
+                            <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+            <span>&copy; 2026 WARUNG 88. Hak Cipta Dilindungi.</span>
+            <span>Sistem Reservasi Tempat Makan Tradisional Jawa Modern</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const cust = W88.syncCustomerSidebar('../');
+    if (!cust) return;
+    W88.syncPublicNavbar('../');
+    W88.renderFlash('flashArea');
+
+    document.getElementById('profilTglDaftar').textContent = W88.formatTanggalIndo(cust.tanggal_daftar || '', true);
+    document.getElementById('profNama').value = cust.nama_customer;
+    document.getElementById('profEmail').value = cust.email;
+    document.getElementById('profTelp').value = cust.no_telepon;
+    document.getElementById('profAlamat').value = cust.alamat;
+
+    document.getElementById('formProfil').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('profNama').value.trim();
+        const email = document.getElementById('profEmail').value.trim();
+        const telp = document.getElementById('profTelp').value.trim();
+        const alamat = document.getElementById('profAlamat').value.trim();
+        const passBaru = document.getElementById('profPassBaru').value;
+        const passKonf = document.getElementById('profPassKonf').value;
+
+        const errors = [];
+        if (nama.length < 3) errors.push('Nama lengkap minimal 3 karakter.');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Format email tidak valid.');
+        if (!/^[0-9+\-\s]{8,20}$/.test(telp)) errors.push('Nomor telepon tidak valid.');
+        if (!alamat) errors.push('Alamat wajib diisi.');
+        if (passBaru !== '') {
+            if (passBaru.length < 6) errors.push('Password baru minimal 6 karakter.');
+            if (passBaru !== passKonf) errors.push('Konfirmasi password baru tidak cocok.');
+        }
+
+        const db = W88.getDb();
+        if (!errors.length && db.customers.some(c => c.email.toLowerCase() === email.toLowerCase() && Number(c.id_customer) !== Number(cust.id_customer))) {
+            errors.push('Email sudah digunakan oleh akun lain.');
+        }
+
+        if (errors.length) {
+            W88.showInlineAlert('errorArea', 'danger', errors);
+            return;
+        }
+
+        const target = db.customers.find(c => Number(c.id_customer) === Number(cust.id_customer));
+        if (target) {
+            target.nama_customer = nama;
+            target.email = email;
+            target.no_telepon = telp;
+            target.alamat = alamat;
+            if (passBaru !== '') target.password = passBaru;
+            W88.saveDb(db);
+            const sess = W88.getSession();
+            sess.customer_nama = nama;
+            sess.customer_email = email;
+            W88.saveSession(sess);
+        }
+        W88.setFlash('success', 'Profil Anda berhasil diperbarui.');
+        window.location.href = 'profil.html';
+    });
+});
+</script>
+</body>
+</html>

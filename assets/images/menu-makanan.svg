@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#4E342E"/>
+  <!-- Teak Table Plank Lines -->
+  <line x1="0" y1="150" x2="800" y2="150" stroke="#3E2723" stroke-width="4"/>
+  <line x1="0" y1="300" x2="800" y2="300" stroke="#3E2723" stroke-width="4"/>
+  <line x1="0" y1="450" x2="800" y2="450" stroke="#3E2723" stroke-width="4"/>
+  <!-- Batik Runner -->
+  <rect x="0" y="235" width="800" height="130" fill="#2E1B16" opacity="0.85"/>
+  <rect x="0" y="242" width="800" height="4" fill="#E65100"/>
+  <rect x="0" y="354" width="800" height="4" fill="#E65100"/>
+  <!-- Main Banana Leaf Plate (Nasi Liwet Komplit) -->
+  <circle cx="400" cy="300" r="155" fill="#FAF6F0" stroke="#D7CCC8" stroke-width="8"/>
+  <ellipse cx="400" cy="300" rx="128" ry="110" fill="#558B2F"/>
+  <!-- Nasi Liwet Cone -->
+  <polygon points="400,210 345,305 455,305" fill="#FFF8E1" stroke="#E0D5B8" stroke-width="2"/>
+  <!-- Ayam Bakar Madu -->
+  <ellipse cx="340" cy="340" rx="46" ry="26" fill="#BF360C" stroke="#5D4037" stroke-width="2"/>
+  <ellipse cx="458" cy="338" rx="34" ry="20" fill="#E65100"/>
+  <!-- Lalapan & Sambal -->
+  <circle cx="470" cy="260" r="24" fill="#C62828"/>
+  <circle cx="322" cy="255" r="20" fill="#8BC34A"/>
+  <!-- Side Clay Pot Gudeg -->
+  <circle cx="160" cy="185" r="72" fill="#8D6E63" stroke="#3E2723" stroke-width="6"/>
+  <circle cx="160" cy="185" r="56" fill="#6D4C41"/>
+  <circle cx="152" cy="178" r="14" fill="#FFF8E1"/>
+  <circle cx="174" cy="196" r="10" fill="#E65100"/>
+  <!-- Satay Skewer Plate -->
+  <rect x="545" y="385" width="190" height="115" rx="18" fill="#FAF6F0" stroke="#D7CCC8" stroke-width="5"/>
+  <rect x="565" y="415" width="145" height="14" rx="7" fill="#795548"/>
+  <rect x="565" y="440" width="145" height="14" rx="7" fill="#6D4C41"/>
+  <rect x="565" y="465" width="145" height="14" rx="7" fill="#795548"/>
+</svg>

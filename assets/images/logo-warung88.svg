@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="gWood" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="gOrange" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9800"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+  </defs>
+  <!-- Gunungan Wayang silhouette -->
+  <path d="M60 6 C72 22 96 42 102 74 C105 90 96 106 86 112 L34 112 C24 106 15 90 18 74 C24 42 48 22 60 6 Z" fill="url(#gWood)" stroke="url(#gOrange)" stroke-width="3.5"/>
+  <!-- Inner ornamental arch -->
+  <path d="M60 16 C69 29 88 46 92 73 C94 85 87 98 79 104 L41 104 C33 98 26 85 28 73 C32 46 51 29 60 16 Z" fill="none" stroke="#FAF6F0" stroke-opacity="0.3" stroke-width="1.5"/>
+  <!-- Batik Kawung dots top -->
+  <circle cx="60" cy="30" r="3" fill="#FF9800"/>
+  <circle cx="52" cy="36" r="2" fill="#FFB74D"/>
+  <circle cx="68" cy="36" r="2" fill="#FFB74D"/>
+  <!-- "88" emblem -->
+  <text x="60" y="79" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="38" fill="#FAF6F0" letter-spacing="1">88</text>
+  <!-- Wood carving base -->
+  <path d="M36 96 Q60 88 84 96" stroke="url(#gOrange)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

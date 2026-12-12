@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola &amp; Konfirmasi Pembayaran — Admin WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg">
+
+<nav class="navbar navbar-dark navbar-w88 px-3 no-print">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="34" height="34">
+            <span>WARUNG 88 <small class="text-warning fs-6 fw-normal">| Admin</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 text-light small">
+            <span class="d-none d-md-inline" id="adminNavUser">
+                <i class="bi bi-person-badge text-warning me-1"></i>Admin
+            </span>
+            <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">Lihat Web</a>
+            <a href="login.html" id="btnAdminLogout" class="btn btn-sm btn-w88">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 col-md-3 p-3 sidebar-w88 no-print">
+            <div class="small text-uppercase text-warning fw-bold mb-2 px-2" style="letter-spacing:1px;">Menu Pengelola</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html">
+                        <i class="bi bi-calendar2-check me-2"></i>Daftar Reservasi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="pembayaran.html">
+                        <i class="bi bi-cash-coin me-2"></i>Pembayaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">
+                        <i class="bi bi-houses me-2"></i>Data Area
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="meja.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Meja &amp; Kursi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="customer.html">
+                        <i class="bi bi-people me-2"></i>Data Customer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan &amp; Cetak
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <main class="col-lg-10 col-md-9 p-4">
+            <div class="no-print" id="adminFlash"></div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Konfirmasi &amp; Riwayat Pembayaran</h2>
+                    <small class="text-muted">Periksa bukti transfer atau konfirmasi pembayaran tunai di kasir secara manual.</small>
+                </div>
+            </div>
+
+            <div class="card-w88-static p-3 mb-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-4">
+                        <select id="filterPayStatus" class="form-select">
+                            <option value="">-- Semua Status Pembayaran --</option>
+                            <option value="Belum Dibayar">Belum Dibayar</option>
+                            <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                            <option value="Berhasil Dibayar">Berhasil Dibayar</option>
+                            <option value="Gagal">Gagal</option>
+                            <option value="Dibatalkan">Dibatalkan</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-w88-static p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Kode Transaksi / Booking</th>
+                                <th>Customer</th>
+                                <th>Metode</th>
+                                <th>Nominal</th>
+                                <th>Bukti</th>
+                                <th>Status</th>
+                                <th>Konfirmasi Admin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminPaymentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const admin = W88.syncAdminHeader();
+    if (!admin) return;
+
+    const statuses = ['Belum Dibayar', 'Menunggu Konfirmasi', 'Berhasil Dibayar', 'Gagal', 'Dibatalkan'];
+    const filterEl = document.getElementById('filterPayStatus');
+    filterEl.value = W88.getQueryParam('status') || '';
+
+    const renderTable = () => {
+        const fPay = filterEl.value;
+        const rows = W88.getEnrichedBookings()
+            .filter(r => r.id_pembayaran !== null)
+            .filter(r => !fPay || r.status_pembayaran === fPay)
+            .sort((a, b) => b.id_pembayaran - a.id_pembayaran);
+
+        const tbody = document.getElementById('adminPaymentTableBody');
+        if (!rows.length) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4">Tidak ada transaksi pembayaran.</td></tr>';
+            return;
+        }
+
+        tbody.innerHTML = rows.map(p => {
+            const buktiHtml = p.bukti_pembayaran
+                ? `<a href="${p.bukti_pembayaran.startsWith('data:') ? p.bukti_pembayaran : '../uploads/bukti/' + W88.escapeHtml(p.bukti_pembayaran)}" target="_blank" class="btn btn-sm btn-outline-wood"><i class="bi bi-image me-1"></i>Lihat Bukti</a>`
+                : '<span class="text-muted small">-</span>';
+
+            return `
+                <tr>
+                    <td>
+                        <div class="fw-bold">${W88.escapeHtml(W88.formatKodeBooking(p.id_booking, p.tanggal_booking))}</div>
+                        <small class="text-muted"><code>${W88.escapeHtml(p.kode_transaksi)}</code></small>
+                    </td>
+                    <td>
+                        <div class="fw-semibold">${W88.escapeHtml(p.nama_customer)}</div>
+                        <small class="text-muted">${W88.escapeHtml(p.nama_area)} (${W88.escapeHtml(p.nomor_meja)})</small>
+                    </td>
+                    <td>
+                        <div>${W88.escapeHtml(p.metode_pembayaran)}</div>
+                        <small class="text-muted">${p.tanggal_pembayaran ? W88.escapeHtml(W88.formatTanggalIndo(p.tanggal_pembayaran, true)) : 'Belum bayar'}</small>
+                    </td>
+                    <td class="fw-bold">${W88.formatRupiah(p.jumlah_bayar)}</td>
+                    <td>${buktiHtml}</td>
+                    <td>${W88.badgeStatusPembayaran(p.status_pembayaran)}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <select class="form-select form-select-sm pay-status-select" data-id="${p.id_pembayaran}" style="min-width: 165px;">
+                                ${statuses.map(st => `<option value="${W88.escapeHtml(st)}" ${p.status_pembayaran === st ? 'selected' : ''}>${W88.escapeHtml(st)}</option>`).join('')}
+                            </select>
+                            <button type="button" class="btn btn-sm btn-w88 btn-process-pay" data-id="${p.id_pembayaran}">Proses</button>
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        tbody.querySelectorAll('.btn-process-pay').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idPay = parseInt(btn.dataset.id, 10);
+                const sel = tbody.querySelector(`.pay-status-select[data-id="${idPay}"]`);
+                const statusBaru = sel ? sel.value : '';
+                if (!statuses.includes(statusBaru)) return;
+
+                const db = W88.getDb();
+                const payRec = db.pembayaran.find(x => Number(x.id_pembayaran) === idPay);
+                if (!payRec) return;
+                payRec.status_pembayaran = statusBaru;
+                if (statusBaru === 'Berhasil Dibayar' && !payRec.tanggal_pembayaran) {
+                    payRec.tanggal_pembayaran = W88.nowDateTimeStr();
+                }
+
+                const bkRec = db.bookings.find(b => Number(b.id_booking) === Number(payRec.id_booking));
+                if (bkRec) {
+                    if (statusBaru === 'Berhasil Dibayar') bkRec.status_booking = 'Dikonfirmasi';
+                    else if (statusBaru === 'Dibatalkan') bkRec.status_booking = 'Dibatalkan';
+                    else if (statusBaru === 'Gagal') bkRec.status_booking = 'Menunggu Pembayaran';
+                }
+
+                W88.saveDb(db);
+                W88.showInlineAlert('adminFlash', 'success', `Status pembayaran diperbarui menjadi: ${statusBaru}`);
+                renderTable();
+            });
+        });
+    };
+
+    filterEl.addEventListener('change', renderTable);
+    renderTable();
+});
+</script>
+</body>
+</html>

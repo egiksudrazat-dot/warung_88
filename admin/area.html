@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Area Tempat — Admin WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg">
+
+<nav class="navbar navbar-dark navbar-w88 px-3 no-print">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="34" height="34">
+            <span>WARUNG 88 <small class="text-warning fs-6 fw-normal">| Admin</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 text-light small">
+            <span class="d-none d-md-inline" id="adminNavUser">
+                <i class="bi bi-person-badge text-warning me-1"></i>Admin
+            </span>
+            <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">Lihat Web</a>
+            <a href="login.html" id="btnAdminLogout" class="btn btn-sm btn-w88">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 col-md-3 p-3 sidebar-w88 no-print">
+            <div class="small text-uppercase text-warning fw-bold mb-2 px-2" style="letter-spacing:1px;">Menu Pengelola</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html">
+                        <i class="bi bi-calendar2-check me-2"></i>Daftar Reservasi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pembayaran.html">
+                        <i class="bi bi-cash-coin me-2"></i>Pembayaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="area.html">
+                        <i class="bi bi-houses me-2"></i>Data Area
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="meja.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Meja &amp; Kursi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="customer.html">
+                        <i class="bi bi-people me-2"></i>Data Customer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan &amp; Cetak
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <main class="col-lg-10 col-md-9 p-4">
+            <div class="no-print" id="adminFlash"></div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Kelola Area Tempat</h2>
+                    <small class="text-muted">Atur Area Aula, Area Lesehan, Area VIP, Area Outdoor, kapasitas, dan foto area.</small>
+                </div>
+                <button class="btn btn-w88" data-bs-toggle="modal" data-bs-target="#modalAddArea">
+                    <i class="bi bi-plus-circle me-1"></i>Tambah Area
+                </button>
+            </div>
+
+            <div class="row g-4" id="adminAreaGrid"></div>
+
+            <!-- Modal Edit Area -->
+            <div class="modal fade" id="modalEditArea" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="formEditArea">
+                            <input type="hidden" id="editAreaId">
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold">Edit Area</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Nama Area</label>
+                                    <input type="text" id="editAreaNama" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Kapasitas Total (Orang)</label>
+                                    <input type="number" id="editAreaKap" class="form-control" required min="1">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Deskripsi</label>
+                                    <textarea id="editAreaDesk" class="form-control" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-semibold">Ganti Foto Area (Opsional)</label>
+                                    <input type="file" id="editAreaFoto" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-w88">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Tambah Area -->
+            <div class="modal fade" id="modalAddArea" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="formAddArea">
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold">Tambah Area Baru</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Nama Area</label>
+                                    <input type="text" id="addAreaNama" class="form-control" required placeholder="Contoh: Area Gazebo">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Kapasitas Total</label>
+                                    <input type="number" id="addAreaKap" class="form-control" required min="1" value="24">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Deskripsi</label>
+                                    <textarea id="addAreaDesk" class="form-control" rows="3" required></textarea>
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-semibold">Foto Area (Opsional)</label>
+                                    <input type="file" id="addAreaFoto" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-w88">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const admin = W88.syncAdminHeader();
+    if (!admin) return;
+
+    const editModalEl = document.getElementById('modalEditArea');
+    const addModalEl = document.getElementById('modalAddArea');
+
+    const renderAreas = () => {
+        const db = W88.getDb();
+        const areas = db.areas.slice().sort((a, b) => a.id_area - b.id_area);
+        const grid = document.getElementById('adminAreaGrid');
+
+        grid.innerHTML = areas.map(a => {
+            const jumlahMeja = db.meja.filter(m => Number(m.id_area) === Number(a.id_area)).length;
+            return `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-w88-static h-100 d-flex flex-column wood-top-accent overflow-hidden">
+                        <img src="${W88.escapeHtml(W88.resolveImageUrl(a.foto_area, '../'))}" alt="${W88.escapeHtml(a.nama_area)}" class="w-100" style="height: 190px; object-fit: cover;">
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h5 class="fw-bold mb-0">${W88.escapeHtml(a.nama_area)}</h5>
+                                <span class="badge bg-dark text-warning">${Number(a.kapasitas)} Orang</span>
+                            </div>
+                            <p class="small text-muted flex-grow-1">${W88.escapeHtml(a.deskripsi)}</p>
+                            <div class="small mb-3 fw-semibold">Jumlah Meja Terdaftar: ${jumlahMeja}</div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-wood flex-grow-1 btn-open-edit" data-id="${a.id_area}">
+                                    <i class="bi bi-pencil me-1"></i>Edit
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger btn-del-area" data-id="${a.id_area}">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        grid.querySelectorAll('.btn-open-edit').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id, 10);
+                const area = W88.getDb().areas.find(x => Number(x.id_area) === id);
+                if (!area) return;
+                document.getElementById('editAreaId').value = area.id_area;
+                document.getElementById('editAreaNama').value = area.nama_area;
+                document.getElementById('editAreaKap').value = area.kapasitas;
+                document.getElementById('editAreaDesk').value = area.deskripsi;
+                document.getElementById('editAreaFoto').value = '';
+                bootstrap.Modal.getOrCreateInstance(editModalEl).show();
+            });
+        });
+
+        grid.querySelectorAll('.btn-del-area').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Hapus area ini?')) return;
+                const id = parseInt(btn.dataset.id, 10);
+                const db = W88.getDb();
+                if (db.meja.some(m => Number(m.id_area) === id)) {
+                    W88.showInlineAlert('adminFlash', 'danger', 'Area tidak dapat dihapus karena masih memiliki meja terkait.');
+                    return;
+                }
+                db.areas = db.areas.filter(a => Number(a.id_area) !== id);
+                W88.saveDb(db);
+                W88.showInlineAlert('adminFlash', 'success', 'Area berhasil dihapus.');
+                renderAreas();
+            });
+        });
+    };
+
+    document.getElementById('formAddArea').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nama = document.getElementById('addAreaNama').value.trim();
+        const kap = parseInt(document.getElementById('addAreaKap').value, 10) || 0;
+        const desk = document.getElementById('addAreaDesk').value.trim();
+        const file = document.getElementById('addAreaFoto').files[0];
+
+        let foto = 'assets/images/area-aula.jpeg';
+        if (file) {
+            try {
+                foto = await W88.readImageAsDataUrl(file);
+            } catch (err) {
+                W88.showInlineAlert('adminFlash', 'danger', err.message);
+                return;
+            }
+        }
+
+        const db = W88.getDb();
+        db.areas.push({
+            id_area: W88.nextId(db.areas, 'id_area'),
+            nama_area: nama,
+            deskripsi: desk,
+            kapasitas: kap,
+            foto_area: foto,
+        });
+        W88.saveDb(db);
+        bootstrap.Modal.getOrCreateInstance(addModalEl).hide();
+        document.getElementById('formAddArea').reset();
+        W88.showInlineAlert('adminFlash', 'success', 'Area baru berhasil ditambahkan.');
+        renderAreas();
+    });
+
+    document.getElementById('formEditArea').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = parseInt(document.getElementById('editAreaId').value, 10);
+        const nama = document.getElementById('editAreaNama').value.trim();
+        const kap = parseInt(document.getElementById('editAreaKap').value, 10) || 0;
+        const desk = document.getElementById('editAreaDesk').value.trim();
+        const file = document.getElementById('editAreaFoto').files[0];
+
+        const db = W88.getDb();
+        const area = db.areas.find(a => Number(a.id_area) === id);
+        if (!area) return;
+
+        if (file) {
+            try {
+                area.foto_area = await W88.readImageAsDataUrl(file);
+            } catch (err) {
+                W88.showInlineAlert('adminFlash', 'danger', err.message);
+                return;
+            }
+        }
+        area.nama_area = nama;
+        area.kapasitas = kap;
+        area.deskripsi = desk;
+        W88.saveDb(db);
+        bootstrap.Modal.getOrCreateInstance(editModalEl).hide();
+        W88.showInlineAlert('adminFlash', 'success', 'Data area berhasil diperbarui.');
+        renderAreas();
+    });
+
+    renderAreas();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ==========================================================================
+   WARUNG 88 - Tema Tradisional Jawa Modern
+   Warna Utama: Cokelat Tua (#3E2723) & Cokelat Kayu (#6D4C41)
+   Warna Aksen: Orange (#E65100 / #F57C00)
+   Warna Latar: Cream / Putih Tulang (#FAF6F0 / #FFFDF9)
+   ========================================================================== */
+
+:root {
+    --w88-dark: #3E2723;
+    --w88-dark-deep: #2B1915;
+    --w88-wood: #6D4C41;
+    --w88-wood-soft: #8D6E63;
+    --w88-orange: #E65100;
+    --w88-orange-bright: #F57C00;
+    --w88-cream: #FAF6F0;
+    --w88-cream-alt: #F2EAE0;
+    --w88-card: #FFFDF9;
+    --w88-border: #E2D5C5;
+    --w88-text: #2D1E19;
+    --w88-muted: #6E5A52;
+
+    /* Status Seat Layout */
+    --seat-green: #2E7D32;
+    --seat-green-bg: #E8F5E9;
+    --seat-red: #C62828;
+    --seat-red-bg: #FFEBEE;
+    --seat-orange: #EF6C00;
+    --seat-orange-bg: #FFF3E0;
+    --seat-gray: #6C757D;
+    --seat-gray-bg: #ECEFF1;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--w88-cream);
+    color: var(--w88-text);
+    line-height: 1.65;
+}
+
+h1, h2, h3, h4, .font-heritage {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--w88-dark);
+}
+
+/* Motif Batik Kawung Halus */
+.batik-pattern-bg {
+    background-color: var(--w88-cream);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='0' r='14' fill='none' stroke='%236D4C41' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='64' r='14' fill='none' stroke='%236D4C41' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='0' cy='32' r='14' fill='none' stroke='%236D4C41' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='64' cy='32' r='14' fill='none' stroke='%236D4C41' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23E65100' fill-opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.batik-dark-bg {
+    background-color: var(--w88-dark-deep);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='0' r='14' fill='none' stroke='%23FAF6F0' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='64' r='14' fill='none' stroke='%23FAF6F0' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='0' cy='32' r='14' fill='none' stroke='%23FAF6F0' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='64' cy='32' r='14' fill='none' stroke='%23FAF6F0' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23FF9800' fill-opacity='0.09'/%3E%3C/svg%3E");
+}
+
+/* Navbar */
+.navbar-w88 {
+    background-color: rgba(43, 25, 21, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid rgba(230, 81, 0, 0.45);
+}
+
+.navbar-w88 .navbar-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    color: var(--w88-cream);
+    letter-spacing: 0.5px;
+}
+
+.navbar-w88 .nav-link {
+    color: rgba(250, 246, 240, 0.86);
+    font-weight: 500;
+    padding: 0.55rem 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.navbar-w88 .nav-link:hover,
+.navbar-w88 .nav-link.active {
+    color: #FFB74D;
+}
+
+/* Tombol */
+.btn-w88 {
+    background: linear-gradient(135deg, var(--w88-orange) 0%, var(--w88-orange-bright) 100%);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.65rem 1.4rem;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-w88:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(230, 81, 0, 0.28);
+}
+
+.btn-wood {
+    background-color: var(--w88-dark);
+    color: var(--w88-cream);
+    border: 1px solid var(--w88-wood);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.65rem 1.4rem;
+}
+
+.btn-wood:hover {
+    background-color: var(--w88-wood);
+    color: #fff;
+}
+
+.btn-outline-wood {
+    color: var(--w88-dark);
+    border: 1.5px solid var(--w88-wood);
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-outline-wood:hover {
+    background-color: var(--w88-dark);
+    color: var(--w88-cream);
+}
+
+/* Pemisah Ornamen Ukiran Jawa */
+.javanese-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0.75rem auto 1.5rem;
+    max-width: 280px;
+}
+
+.javanese-divider::before,
+.javanese-divider::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--w88-orange), transparent);
+}
+
+.javanese-divider span {
+    color: var(--w88-orange);
+    font-size: 1.1rem;
+}
+
+/* Hero Section */
+.hero-w88 {
+    position: relative;
+    min-height: 540px;
+    background: linear-gradient(105deg, rgba(35, 20, 16, 0.92) 0%, rgba(62, 39, 35, 0.78) 55%, rgba(43, 25, 21, 0.62) 100%),
+                url('../images/hero-warung.svg') center/cover no-repeat;
+    color: var(--w88-cream);
+    display: flex;
+    align-items: center;
+    border-bottom: 4px solid var(--w88-orange);
+}
+
+.hero-w88 h1 {
+    color: var(--w88-cream);
+    font-size: clamp(2.1rem, 4vw, 3.35rem);
+    line-height: 1.18;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(230, 81, 0, 0.2);
+    border: 1px solid rgba(255, 183, 77, 0.45);
+    color: #FFD54F;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Kartu */
+.card-w88 {
+    background-color: var(--w88-card);
+    border: 1px solid var(--w88-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(62, 39, 35, 0.06);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-w88:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(62, 39, 35, 0.11);
+}
+
+.card-w88-static {
+    background-color: var(--w88-card);
+    border: 1px solid var(--w88-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(62, 39, 35, 0.06);
+}
+
+.wood-top-accent {
+    border-top: 4px solid var(--w88-orange);
+}
+
+/* Denah Tempat Duduk (Seat Layout) */
+.seat-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--w88-cream-alt);
+    border: 1px solid var(--w88-border);
+    border-radius: 12px;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+.legend-dot.tersedia { background-color: var(--seat-green); }
+.legend-dot.dibooking { background-color: var(--seat-red); }
+.legend-dot.dipilih { background-color: var(--seat-orange); }
+.legend-dot.tidak-tersedia { background-color: var(--seat-gray); }
+
+.seat-map-stage {
+    background: linear-gradient(180deg, #FBF7F2 0%, #F3EAE0 100%);
+    border: 2px dashed #C7B29E;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.stage-landmark {
+    background: var(--w88-dark);
+    color: var(--w88-cream);
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    border-bottom: 3px solid var(--w88-orange);
+}
+
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+    gap: 14px;
+}
+
+.seat-tile {
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.18s ease;
+    position: relative;
+    user-select: none;
+}
+
+.seat-tile.status-tersedia {
+    background-color: var(--seat-green-bg);
+    border-color: var(--seat-green);
+    color: #1B5E20;
+    cursor: pointer;
+}
+
+.seat-tile.status-tersedia:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(46, 125, 50, 0.22);
+}
+
+.seat-tile.status-dibooking {
+    background-color: var(--seat-red-bg);
+    border-color: var(--seat-red);
+    color: #8E0000;
+    cursor: not-allowed;
+    opacity: 0.88;
+}
+
+.seat-tile.status-tidak_tersedia {
+    background-color: var(--seat-gray-bg);
+    border-color: var(--seat-gray);
+    color: #455A64;
+    cursor: not-allowed;
+    opacity: 0.78;
+}
+
+.seat-tile.status-dipilih {
+    background-color: var(--seat-orange-bg) !important;
+    border-color: var(--seat-orange) !important;
+    color: #BF360C !important;
+    box-shadow: 0 0 0 3px rgba(239, 108, 0, 0.28);
+    transform: translateY(-2px);
+}
+
+.seat-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.seat-chairs-visual {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 6px 0;
+    flex-wrap: wrap;
+}
+
+.chair-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.7;
+}
+
+/* Sidebar Admin & Customer */
+.sidebar-w88 {
+    background: var(--w88-dark-deep);
+    color: var(--w88-cream);
+    min-height: calc(100vh - 68px);
+}
+
+.sidebar-w88 .nav-link {
+    color: rgba(250, 246, 240, 0.82);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.sidebar-w88 .nav-link:hover,
+.sidebar-w88 .nav-link.active {
+    background-color: rgba(230, 81, 0, 0.25);
+    color: #FFB74D;
+}
+
+.stat-card-w88 {
+    background: var(--w88-card);
+    border: 1px solid var(--w88-border);
+    border-left: 5px solid var(--w88-orange);
+    border-radius: 14px;
+    padding: 18px 20px;
+}
+
+/* Footer */
+.footer-w88 {
+    background-color: var(--w88-dark-deep);
+    color: rgba(250, 246, 240, 0.84);
+    border-top: 4px solid var(--w88-orange);
+}
+
+.footer-w88 a {
+    color: #FFCC80;
+    text-decoration: none;
+}
+
+.footer-w88 a:hover {
+    text-decoration: underline;
+}
+
+/* Print Style untuk Invoice & Laporan */
+@media print {
+    .no-print,
+    .navbar-w88,
+    .footer-w88,
+    .sidebar-w88 {
+        display: none !important;
+    }
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+    .card-w88-static,
+    .card-w88 {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+    }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin — WARUNG 88</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-dark-bg min-vh-100 d-flex align-items-center py-5">
+<div class="container" style="max-width: 450px;">
+    <div class="card-w88-static p-4 p-md-5 wood-top-accent">
+        <div class="text-center mb-4">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="54" height="54" class="mb-2">
+            <h3 class="fw-bold mb-1">Portal Admin WARUNG 88</h3>
+            <p class="small text-muted mb-0">Khusus pengelola &amp; kasir Warung 88</p>
+        </div>
+
+        <div id="flashArea"></div>
+        <div id="errorArea"></div>
+
+        <form id="adminLoginForm">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Username / Email</label>
+                <input type="text" id="adminIdentity" class="form-control" required placeholder="admin">
+            </div>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" id="adminPassword" class="form-control" required placeholder="Masukkan password">
+            </div>
+            <button type="submit" class="btn btn-w88 w-100 py-2 mb-3">
+                <i class="bi bi-shield-lock-fill me-1"></i>Masuk Dashboard Admin
+            </button>
+        </form>
+
+        <div class="p-3 rounded-3 border small mb-3" style="background-color: var(--w88-cream);">
+            <div class="fw-bold mb-1">Akun Pengujian Admin:</div>
+            <div>Super Admin: <code>admin</code> / <code>admin123</code></div>
+            <div>Kasir: <code>kasir88</code> / <code>kasir123</code></div>
+        </div>
+
+        <div class="text-center">
+            <a href="../index.html" class="small text-muted text-decoration-none">
+                <i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda Warung 88
+            </a>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (W88.getCurrentAdmin()) {
+        window.location.href = 'index.html';
+        return;
+    }
+    W88.renderFlash('flashArea');
+
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const identity = document.getElementById('adminIdentity').value.trim();
+        const password = document.getElementById('adminPassword').value;
+        if (!identity || !password) {
+            W88.showInlineAlert('errorArea', 'danger', 'Username/email dan password wajib diisi.');
+            return;
+        }
+        const res = W88.loginAdmin(identity, password);
+        if (res.success) {
+            W88.setFlash('success', `Selamat datang di Panel Admin, ${res.admin.nama_admin}.`);
+            window.location.href = 'index.html';
+        } else {
+            W88.showInlineAlert('errorArea', 'danger', res.message);
+        }
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg">
+
+<nav class="navbar navbar-dark navbar-w88 px-3 no-print">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="34" height="34">
+            <span>WARUNG 88 <small class="text-warning fs-6 fw-normal">| Admin</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 text-light small">
+            <span class="d-none d-md-inline" id="adminNavUser">
+                <i class="bi bi-person-badge text-warning me-1"></i>Admin
+            </span>
+            <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">Lihat Web</a>
+            <a href="login.html" id="btnAdminLogout" class="btn btn-sm btn-w88">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 col-md-3 p-3 sidebar-w88 no-print">
+            <div class="small text-uppercase text-warning fw-bold mb-2 px-2" style="letter-spacing:1px;">Menu Pengelola</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html">
+                        <i class="bi bi-calendar2-check me-2"></i>Daftar Reservasi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pembayaran.html">
+                        <i class="bi bi-cash-coin me-2"></i>Pembayaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">
+                        <i class="bi bi-houses me-2"></i>Data Area
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="meja.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Meja &amp; Kursi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="customer.html">
+                        <i class="bi bi-people me-2"></i>Data Customer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan &amp; Cetak
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <main class="col-lg-10 col-md-9 p-4">
+            <div class="no-print" id="adminFlash"></div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Ringkasan Operasional Warung 88</h2>
+                    <small class="text-muted">Pantau customer, reservasi meja, dan transaksi pembayaran secara real-time.</small>
+                </div>
+                <a href="laporan.html" class="btn btn-w88 btn-sm">
+                    <i class="bi bi-printer me-1"></i>Cetak Laporan
+                </a>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card-w88 h-100">
+                        <div class="small text-muted">Jumlah Customer</div>
+                        <div class="fs-2 fw-bold" id="admStatCust">0</div>
+                        <a href="customer.html" class="small text-decoration-none">Kelola Customer &rarr;</a>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card-w88 h-100">
+                        <div class="small text-muted">Jumlah Booking</div>
+                        <div class="fs-2 fw-bold" id="admStatBooking">0</div>
+                        <a href="booking.html" class="small text-decoration-none">Kelola Reservasi &rarr;</a>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card-w88 h-100">
+                        <div class="small text-muted">Total Transaksi Lunas</div>
+                        <div class="fs-4 fw-bold" style="color: var(--w88-orange);" id="admStatOmzet">Rp 0</div>
+                        <a href="laporan.html" class="small text-decoration-none">Lihat Laporan &rarr;</a>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card-w88 h-100">
+                        <div class="small text-muted">Perlu Konfirmasi Bayar</div>
+                        <div class="fs-2 fw-bold text-warning" id="admStatPending">0</div>
+                        <a href="pembayaran.html" class="small text-decoration-none">Verifikasi Sekarang &rarr;</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-w88-static p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Reservasi Terbaru</h5>
+                    <a href="booking.html" class="btn btn-sm btn-outline-wood">Semua Reservasi</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID Booking</th>
+                                <th>Customer</th>
+                                <th>Jadwal</th>
+                                <th>Area &amp; Meja</th>
+                                <th>Total</th>
+                                <th>Status Booking</th>
+                                <th>Status Bayar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admLatestBookings"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const admin = W88.syncAdminHeader();
+    if (!admin) return;
+
+    const db = W88.getDb();
+    const totalTransaksi = db.pembayaran
+        .filter(p => p.status_pembayaran === 'Berhasil Dibayar')
+        .reduce((s, p) => s + (Number(p.jumlah_bayar) || 0), 0);
+    const pendingCount = db.pembayaran.filter(p => p.status_pembayaran === 'Menunggu Konfirmasi').length;
+
+    document.getElementById('admStatCust').textContent = db.customers.length;
+    document.getElementById('admStatBooking').textContent = db.bookings.length;
+    document.getElementById('admStatOmzet').textContent = W88.formatRupiah(totalTransaksi);
+    document.getElementById('admStatPending').textContent = pendingCount;
+
+    const latest = W88.getEnrichedBookings().sort((a, b) => b.id_booking - a.id_booking).slice(0, 8);
+    document.getElementById('admLatestBookings').innerHTML = latest.map(b => `
+        <tr>
+            <td class="fw-bold">${W88.escapeHtml(W88.formatKodeBooking(b.id_booking, b.tanggal_booking))}</td>
+            <td>${W88.escapeHtml(b.nama_customer)}</td>
+            <td>
+                <div>${W88.escapeHtml(W88.formatTanggalIndo(b.tanggal_booking))}</div>
+                <small class="text-muted">${W88.escapeHtml(b.jam_mulai.slice(0, 5))} - ${W88.escapeHtml(b.jam_selesai.slice(0, 5))}</small>
+            </td>
+            <td>${W88.escapeHtml(b.nama_area)} (${W88.escapeHtml(b.nomor_meja)})</td>
+            <td class="fw-semibold">${W88.formatRupiah(b.total_harga)}</td>
+            <td>${W88.badgeStatusBooking(b.status_booking)}</td>
+            <td>${W88.badgeStatusPembayaran(b.status_pembayaran || 'Belum Dibayar')}</td>
+        </tr>
+    `).join('');
+});
+</script>
+</body>
+</html>

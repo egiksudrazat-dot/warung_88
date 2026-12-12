@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Meja &amp; Kursi — Admin WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg">
+
+<nav class="navbar navbar-dark navbar-w88 px-3 no-print">
+    <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Warung 88" width="34" height="34">
+            <span>WARUNG 88 <small class="text-warning fs-6 fw-normal">| Admin</small></span>
+        </a>
+        <div class="d-flex align-items-center gap-3 text-light small">
+            <span class="d-none d-md-inline" id="adminNavUser">
+                <i class="bi bi-person-badge text-warning me-1"></i>Admin
+            </span>
+            <a href="../index.html" target="_blank" class="btn btn-sm btn-outline-light">Lihat Web</a>
+            <a href="login.html" id="btnAdminLogout" class="btn btn-sm btn-w88">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-lg-2 col-md-3 p-3 sidebar-w88 no-print">
+            <div class="small text-uppercase text-warning fw-bold mb-2 px-2" style="letter-spacing:1px;">Menu Pengelola</div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="booking.html">
+                        <i class="bi bi-calendar2-check me-2"></i>Daftar Reservasi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="pembayaran.html">
+                        <i class="bi bi-cash-coin me-2"></i>Pembayaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="area.html">
+                        <i class="bi bi-houses me-2"></i>Data Area
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="meja.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Meja &amp; Kursi
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="customer.html">
+                        <i class="bi bi-people me-2"></i>Data Customer
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="laporan.html">
+                        <i class="bi bi-file-earmark-bar-graph me-2"></i>Laporan &amp; Cetak
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <main class="col-lg-10 col-md-9 p-4">
+            <div class="no-print" id="adminFlash"></div>
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-0">Kelola Meja &amp; Kursi</h2>
+                    <small class="text-muted">Atur nomor meja, area penempatan, kapasitas, dan ketersediaan fisik meja.</small>
+                </div>
+                <button class="btn btn-w88" data-bs-toggle="modal" data-bs-target="#modalAddMeja">
+                    <i class="bi bi-plus-circle me-1"></i>Tambah Meja
+                </button>
+            </div>
+
+            <div class="card-w88-static p-3 mb-3">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-4">
+                        <select id="filterMejaArea" class="form-select">
+                            <option value="0">-- Semua Area --</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-w88-static p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Nomor Meja</th>
+                                <th>Area</th>
+                                <th>Kapasitas</th>
+                                <th>Status Meja</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminMejaTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Modal Edit Meja -->
+            <div class="modal fade" id="modalEditMeja" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="formEditMeja">
+                            <input type="hidden" id="editMejaId">
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold" id="editMejaTitle">Edit Meja</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Nomor Meja</label>
+                                    <input type="text" id="editMejaNomor" class="form-control" required>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Area</label>
+                                    <select id="editMejaArea" class="form-select" required></select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Kapasitas (Orang)</label>
+                                    <input type="number" id="editMejaKap" class="form-control" required min="1">
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-semibold">Status</label>
+                                    <select id="editMejaStatus" class="form-select">
+                                        <option value="Tersedia">Tersedia</option>
+                                        <option value="Tidak Tersedia">Tidak Tersedia (Abu-abu)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-w88">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Tambah Meja -->
+            <div class="modal fade" id="modalAddMeja" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <form id="formAddMeja">
+                            <div class="modal-header">
+                                <h5 class="modal-title fw-bold">Tambah Meja / Tempat Duduk</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Nomor Meja</label>
+                                    <input type="text" id="addMejaNomor" class="form-control" required placeholder="Contoh: A-09 / L-07 / V-06">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Area</label>
+                                    <select id="addMejaArea" class="form-select" required></select>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold">Kapasitas (Orang)</label>
+                                    <input type="number" id="addMejaKap" class="form-control" required min="1" value="4">
+                                </div>
+                                <div class="mb-0">
+                                    <label class="form-label small fw-semibold">Status</label>
+                                    <select id="addMejaStatus" class="form-select">
+                                        <option value="Tersedia">Tersedia</option>
+                                        <option value="Tidak Tersedia">Tidak Tersedia</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                                <button type="submit" class="btn btn-w88">Simpan</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const admin = W88.syncAdminHeader();
+    if (!admin) return;
+
+    const filterAreaEl = document.getElementById('filterMejaArea');
+    const editAreaEl = document.getElementById('editMejaArea');
+    const addAreaEl = document.getElementById('addMejaArea');
+    const editModalEl = document.getElementById('modalEditMeja');
+    const addModalEl = document.getElementById('modalAddMeja');
+
+    const populateAreaSelects = () => {
+        const areas = W88.getDb().areas.slice().sort((a, b) => a.id_area - b.id_area);
+        const curFilter = filterAreaEl.value || '0';
+        filterAreaEl.innerHTML = '<option value="0">-- Semua Area --</option>' +
+            areas.map(a => `<option value="${a.id_area}">${W88.escapeHtml(a.nama_area)}</option>`).join('');
+        filterAreaEl.value = curFilter;
+
+        const opts = areas.map(a => `<option value="${a.id_area}">${W88.escapeHtml(a.nama_area)}</option>`).join('');
+        editAreaEl.innerHTML = opts;
+        addAreaEl.innerHTML = opts;
+    };
+
+    const renderTable = () => {
+        const db = W88.getDb();
+        const fArea = parseInt(filterAreaEl.value, 10) || 0;
+        const areaMap = new Map(db.areas.map(a => [Number(a.id_area), a.nama_area]));
+
+        const rows = db.meja
+            .filter(m => !fArea || Number(m.id_area) === fArea)
+            .slice()
+            .sort((a, b) => (a.id_area - b.id_area) || a.nomor_meja.localeCompare(b.nomor_meja));
+
+        const tbody = document.getElementById('adminMejaTableBody');
+        tbody.innerHTML = rows.map(m => `
+            <tr>
+                <td class="fw-bold">${W88.escapeHtml(m.nomor_meja)}</td>
+                <td>${W88.escapeHtml(areaMap.get(Number(m.id_area)) || '-')}</td>
+                <td>${Number(m.kapasitas)} Orang</td>
+                <td>
+                    <span class="badge ${m.status === 'Tersedia' ? 'bg-success' : 'bg-secondary'}">
+                        ${W88.escapeHtml(m.status)}
+                    </span>
+                </td>
+                <td>
+                    <div class="d-flex gap-1">
+                        <button type="button" class="btn btn-sm btn-outline-wood btn-edit-meja" data-id="${m.id_meja}">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-del-meja" data-id="${m.id_meja}">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.btn-edit-meja').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = parseInt(btn.dataset.id, 10);
+                const m = W88.getDb().meja.find(x => Number(x.id_meja) === id);
+                if (!m) return;
+                document.getElementById('editMejaId').value = m.id_meja;
+                document.getElementById('editMejaTitle').textContent = `Edit Meja ${m.nomor_meja}`;
+                document.getElementById('editMejaNomor').value = m.nomor_meja;
+                document.getElementById('editMejaArea').value = m.id_area;
+                document.getElementById('editMejaKap').value = m.kapasitas;
+                document.getElementById('editMejaStatus').value = m.status;
+                bootstrap.Modal.getOrCreateInstance(editModalEl).show();
+            });
+        });
+
+        tbody.querySelectorAll('.btn-del-meja').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Hapus meja ini?')) return;
+                const id = parseInt(btn.dataset.id, 10);
+                const db = W88.getDb();
+                if (db.bookings.some(b => Number(b.id_meja) === id)) {
+                    W88.showInlineAlert('adminFlash', 'danger', 'Meja tidak dapat dihapus karena masih memiliki data booking.');
+                    return;
+                }
+                db.meja = db.meja.filter(m => Number(m.id_meja) !== id);
+                W88.saveDb(db);
+                W88.showInlineAlert('adminFlash', 'success', 'Data meja berhasil dihapus.');
+                renderTable();
+            });
+        });
+    };
+
+    document.getElementById('formAddMeja').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nomor = document.getElementById('addMejaNomor').value.trim();
+        const idArea = parseInt(document.getElementById('addMejaArea').value, 10);
+        const kap = parseInt(document.getElementById('addMejaKap').value, 10) || 4;
+        const status = document.getElementById('addMejaStatus').value === 'Tidak Tersedia' ? 'Tidak Tersedia' : 'Tersedia';
+
+        const db = W88.getDb();
+        if (db.meja.some(m => Number(m.id_area) === idArea && m.nomor_meja.toLowerCase() === nomor.toLowerCase())) {
+            W88.showInlineAlert('adminFlash', 'danger', 'Nomor meja sudah ada pada area tersebut.');
+            return;
+        }
+        db.meja.push({ id_meja: W88.nextId(db.meja, 'id_meja'), nomor_meja: nomor, id_area: idArea, kapasitas: kap, status });
+        W88.saveDb(db);
+        bootstrap.Modal.getOrCreateInstance(addModalEl).hide();
+        document.getElementById('formAddMeja').reset();
+        W88.showInlineAlert('adminFlash', 'success', 'Meja/kursi berhasil ditambahkan.');
+        renderTable();
+    });
+
+    document.getElementById('formEditMeja').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = parseInt(document.getElementById('editMejaId').value, 10);
+        const nomor = document.getElementById('editMejaNomor').value.trim();
+        const idArea = parseInt(document.getElementById('editMejaArea').value, 10);
+        const kap = parseInt(document.getElementById('editMejaKap').value, 10) || 4;
+        const status = document.getElementById('editMejaStatus').value === 'Tidak Tersedia' ? 'Tidak Tersedia' : 'Tersedia';
+
+        const db = W88.getDb();
+        if (db.meja.some(m => Number(m.id_meja) !== id && Number(m.id_area) === idArea && m.nomor_meja.toLowerCase() === nomor.toLowerCase())) {
+            W88.showInlineAlert('adminFlash', 'danger', 'Gagal memperbarui meja (cek nomor meja unik).');
+            return;
+        }
+        const m = db.meja.find(x => Number(x.id_meja) === id);
+        if (!m) return;
+        m.nomor_meja = nomor;
+        m.id_area = idArea;
+        m.kapasitas = kap;
+        m.status = status;
+        W88.saveDb(db);
+        bootstrap.Modal.getOrCreateInstance(editModalEl).hide();
+        W88.showInlineAlert('adminFlash', 'success', 'Data meja berhasil diperbarui.');
+        renderTable();
+    });
+
+    populateAreaSelects();
+    filterAreaEl.addEventListener('change', renderTable);
+    renderTable();
+});
+</script>
+</body>
+</html>

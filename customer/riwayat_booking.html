@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Booking &amp; Status Pembayaran — WARUNG 88</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="batik-pattern-bg d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-w88 sticky-top no-print">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+            <img src="../assets/images/logo-warung88.svg" alt="Logo Warung 88" width="38" height="38">
+            <div>
+                <span class="d-block lh-1 fs-5">WARUNG 88</span>
+                <small style="font-size: 0.68rem; color: #FFCC80; letter-spacing: 1px;">KULINER JAWA MODERN</small>
+            </div>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#menu">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../area.html">Area Tempat</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../booking.html">Booking</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="../index.html#tentang">Tentang Kami</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-2" id="navAuthArea">
+                <a href="../login.html" class="btn btn-sm btn-outline-light rounded-3 px-3">Login</a>
+                <a href="../register.html" class="btn btn-sm btn-w88 px-3">Daftar</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-3 mb-4 mb-lg-0 no-print">
+            <div class="card-w88-static p-3 wood-top-accent">
+                <div class="d-flex align-items-center gap-2 pb-3 mb-3 border-bottom">
+                    <div id="sidebarCustInitial" class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold"
+                         style="width: 44px; height: 44px; background: var(--w88-dark);">C</div>
+                    <div class="overflow-hidden">
+                        <div id="sidebarCustName" class="fw-bold text-truncate">Customer</div>
+                        <small id="sidebarCustEmail" class="text-muted text-truncate d-block"></small>
+                    </div>
+                </div>
+                <div class="nav flex-column nav-pills gap-1">
+                    <a class="nav-link text-dark" href="index.html">
+                        <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                    </a>
+                    <a class="nav-link text-dark" href="../area.html">
+                        <i class="bi bi-grid-3x3-gap me-2"></i>Lihat Daftar Area
+                    </a>
+                    <a class="nav-link text-dark" href="../booking.html">
+                        <i class="bi bi-calendar-plus me-2"></i>Booking Meja Baru
+                    </a>
+                    <a class="nav-link active bg-dark text-warning" href="riwayat_booking.html">
+                        <i class="bi bi-clock-history me-2"></i>Riwayat &amp; Pembayaran
+                    </a>
+                    <a class="nav-link text-dark" href="profil.html">
+                        <i class="bi bi-person-gear me-2"></i>Ubah Profil
+                    </a>
+                    <hr class="my-2">
+                    <a id="btnSidebarLogout" class="nav-link text-danger" href="../login.html">
+                        <i class="bi bi-box-arrow-right me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card-w88-static p-4 wood-top-accent">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h4 class="fw-bold mb-0">Riwayat Booking &amp; Pembayaran</h4>
+                        <small class="text-muted">Aturan pembatalan: maksimal 2 jam sebelum jadwal kedatangan.</small>
+                    </div>
+                    <a href="../booking.html" class="btn btn-w88 btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Booking Baru
+                    </a>
+                </div>
+
+                <div id="flashArea"></div>
+                <div id="riwayatTableContainer"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer-w88 mt-auto pt-5 pb-4 no-print">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <img src="../assets/images/logo-warung88.svg" alt="Logo Warung 88" width="42" height="42">
+                    <div>
+                        <h5 class="text-white mb-0 font-heritage">WARUNG 88</h5>
+                        <small style="color: #FFCC80;">Cita Rasa Jawa, Nuansa Modern</small>
+                    </div>
+                </div>
+                <p class="small mb-0 opacity-75">
+                    Menghadirkan kehangatan kuliner tradisional Jawa dalam ruang makan pendopo kayu jati, lesehan nyaman, area VIP, dan taman outdoor asri.
+                </p>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                </ul>
+            </div>
+            <div class="col-md-4 col-lg-4">
+                <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
+                <ul class="list-unstyled small opacity-85 mb-0">
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
+                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
+                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mt-2">
+                        <a href="../admin/login.html" class="small text-decoration-none">
+                            <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary opacity-25 my-4">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small opacity-75">
+            <span>&copy; 2026 WARUNG 88. Hak Cipta Dilindungi.</span>
+            <span>Sistem Reservasi Tempat Makan Tradisional Jawa Modern</span>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const cust = W88.syncCustomerSidebar('../');
+    if (!cust) return;
+    W88.syncPublicNavbar('../');
+    W88.renderFlash('flashArea');
+
+    const renderTable = () => {
+        const bookings = W88.getEnrichedBookings()
+            .filter(b => Number(b.id_customer) === Number(cust.id_customer))
+            .sort((a, b) => b.id_booking - a.id_booking);
+
+        const container = document.getElementById('riwayatTableContainer');
+        if (!bookings.length) {
+            container.innerHTML = '<div class="text-center py-5 text-muted">Belum ada data reservasi.</div>';
+            return;
+        }
+
+        const nowMs = Date.now();
+        container.innerHTML = `
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID Booking</th>
+                            <th>Tanggal &amp; Jam</th>
+                            <th>Area &amp; Meja</th>
+                            <th>Total</th>
+                            <th>Status Booking</th>
+                            <th>Pembayaran</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${bookings.map(b => {
+                            const startTs = new Date(`${b.tanggal_booking}T${b.jam_mulai.slice(0, 5)}:00`).getTime();
+                            const bisaBatal = !['Selesai', 'Dibatalkan'].includes(b.status_booking) && (startTs - nowMs >= 2 * 3600 * 1000);
+                            const payStatus = b.status_pembayaran || 'Belum Dibayar';
+                            return `
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">${W88.escapeHtml(W88.formatKodeBooking(b.id_booking, b.tanggal_booking))}</div>
+                                        <small class="text-muted">${Number(b.jumlah_pengunjung)} Orang</small>
+                                    </td>
+                                    <td>
+                                        <div>${W88.escapeHtml(W88.formatTanggalIndo(b.tanggal_booking))}</div>
+                                        <small class="text-muted">${W88.escapeHtml(b.jam_mulai.slice(0, 5))} - ${W88.escapeHtml(b.jam_selesai.slice(0, 5))} WIB</small>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold">${W88.escapeHtml(b.nama_area)}</div>
+                                        <small class="text-muted">Meja ${W88.escapeHtml(b.nomor_meja)}</small>
+                                    </td>
+                                    <td class="fw-bold">${W88.formatRupiah(b.total_harga)}</td>
+                                    <td>${W88.badgeStatusBooking(b.status_booking)}</td>
+                                    <td>
+                                        ${W88.badgeStatusPembayaran(payStatus)}
+                                        <div class="small text-muted mt-1">${W88.escapeHtml(b.metode_pembayaran || '-')}</div>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            ${payStatus !== 'Berhasil Dibayar' && b.status_booking !== 'Dibatalkan'
+                                                ? `<a href="../pembayaran.html?id_booking=${b.id_booking}" class="btn btn-sm btn-w88" title="Bayar / Upload Bukti">Bayar</a>`
+                                                : ''}
+                                            <a href="../invoice.html?id_booking=${b.id_booking}" class="btn btn-sm btn-outline-wood" title="Cetak Bukti Reservasi">
+                                                <i class="bi bi-printer"></i>
+                                            </a>
+                                            ${bisaBatal
+                                                ? `<button type="button" class="btn btn-sm btn-outline-danger btn-cancel-booking" data-id="${b.id_booking}" title="Batalkan Booking"><i class="bi bi-x-circle"></i></button>`
+                                                : ''}
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        container.querySelectorAll('.btn-cancel-booking').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Yakin ingin membatalkan reservasi ini?')) return;
+                const idBooking = parseInt(btn.dataset.id, 10);
+                const db = W88.getDb();
+                const bk = db.bookings.find(x => Number(x.id_booking) === idBooking && Number(x.id_customer) === Number(cust.id_customer));
+                if (!bk) {
+                    W88.showInlineAlert('flashArea', 'danger', 'Data booking tidak ditemukan.');
+                    return;
+                }
+                if (['Selesai', 'Dibatalkan'].includes(bk.status_booking)) {
+                    W88.showInlineAlert('flashArea', 'warning', 'Booking ini tidak dapat dibatalkan.');
+                    return;
+                }
+                const startTs = new Date(`${bk.tanggal_booking}T${bk.jam_mulai.slice(0, 5)}:00`).getTime();
+                if (startTs - Date.now() < 2 * 3600 * 1000) {
+                    W88.showInlineAlert('flashArea', 'danger', 'Pembatalan online maksimal dilakukan 2 jam sebelum jam reservasi dimulai. Hubungi admin jika mendesak.');
+                    return;
+                }
+                bk.status_booking = 'Dibatalkan';
+                const pay = db.pembayaran.find(p => Number(p.id_booking) === idBooking);
+                if (pay && pay.status_pembayaran !== 'Berhasil Dibayar') {
+                    pay.status_pembayaran = 'Dibatalkan';
+                }
+                W88.saveDb(db);
+                W88.showInlineAlert('flashArea', 'success', `Reservasi ${W88.formatKodeBooking(idBooking, bk.tanggal_booking)} berhasil dibatalkan.`);
+                renderTable();
+            });
+        });
+    };
+
+    renderTable();
+});
+</script>
+</body>
+</html>
