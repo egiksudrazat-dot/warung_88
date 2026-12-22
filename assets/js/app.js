@@ -109,7 +109,7 @@
                     jam_selesai: '20:00:00',
                     jumlah_pengunjung: 4,
                     catatan: 'Mohon disiapkan kursi bayi 1 buah',
-                    total_harga: 50000,
+                    total_harga: 100000,
                     status_booking: 'Dikonfirmasi',
                 },
                 {
@@ -121,7 +121,7 @@
                     jam_selesai: '21:00:00',
                     jumlah_pengunjung: 5,
                     catatan: 'Acara ulang tahun keluarga kecil',
-                    total_harga: 75000,
+                    total_harga: 100000,
                     status_booking: 'Menunggu Konfirmasi',
                 },
                 {
@@ -133,7 +133,7 @@
                     jam_selesai: '21:30:00',
                     jumlah_pengunjung: 6,
                     catatan: 'Meja dekat lentera pemandangan kota',
-                    total_harga: 150000,
+                    total_harga: 100000,
                     status_booking: 'Menunggu Pembayaran',
                 },
             ],
@@ -143,7 +143,7 @@
                     id_booking: 1,
                     metode_pembayaran: 'Transfer Bank',
                     tanggal_pembayaran: now,
-                    jumlah_bayar: 50000,
+                    jumlah_bayar: 100000,
                     bukti_pembayaran: null,
                     status_pembayaran: 'Berhasil Dibayar',
                     kode_transaksi: 'TRX-W88-2026-0001',
@@ -153,7 +153,7 @@
                     id_booking: 2,
                     metode_pembayaran: 'QRIS',
                     tanggal_pembayaran: now,
-                    jumlah_bayar: 75000,
+                    jumlah_bayar: 100000,
                     bukti_pembayaran: null,
                     status_pembayaran: 'Menunggu Konfirmasi',
                     kode_transaksi: 'TRX-W88-2026-0002',
@@ -163,7 +163,7 @@
                     id_booking: 3,
                     metode_pembayaran: 'E-Wallet',
                     tanggal_pembayaran: null,
-                    jumlah_bayar: 150000,
+                    jumlah_bayar: 100000,
                     bukti_pembayaran: null,
                     status_pembayaran: 'Belum Dibayar',
                     kode_transaksi: 'TRX-W88-2026-0003',
@@ -251,17 +251,7 @@
     }
 
     function getHargaReservasiArea(namaArea, kapasitasMeja = 4) {
-        const lower = String(namaArea || '').toLowerCase();
-        let base = 50000;
-        if (lower.includes('rooftop') || lower.includes('vip')) {
-            base = 150000;
-        } else if (lower.includes('lesehan')) {
-            base = 75000;
-        }
-        if (Number(kapasitasMeja) >= 8) {
-            base += 25000;
-        }
-        return base;
+        return 100000;
     }
 
     function getAreaLandmark(namaArea) {
