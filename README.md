@@ -43,7 +43,7 @@ warung88/
 - **Admin (Super Admin)**
   - Halaman: `admin/login.html`
   - Username: `admin`
-  - Password: `admin123`
+  - Password: `wr88admin@kasir`
 - **Kasir**
   - Username: `kasir88`
   - Password: `kasir123`

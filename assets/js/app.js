@@ -35,7 +35,7 @@
 
         return {
             admins: [
-                { id_admin: 1, nama_admin: 'Raden Bagus Santoso', username: 'admin', email: 'admin@warung88.id', password: 'admin123', role: 'Super Admin' },
+                { id_admin: 1, nama_admin: 'Raden Bagus Santoso', username: 'admin', email: 'admin@warung88.id', password: 'wr88admin@kasir', role: 'Super Admin' },
                 { id_admin: 2, nama_admin: 'Siti Aminah', username: 'kasir88', email: 'kasir@warung88.id', password: 'kasir123', role: 'Kasir' },
             ],
             customers: [
@@ -178,6 +178,13 @@
             if (raw) {
                 const parsed = JSON.parse(raw);
                 if (parsed && Array.isArray(parsed.areas) && Array.isArray(parsed.meja)) {
+                    if (Array.isArray(parsed.admins)) {
+                        const adminRec = parsed.admins.find(a => a.username === 'admin' && a.password === 'admin123');
+                        if (adminRec) {
+                            adminRec.password = 'wr88admin@kasir';
+                            saveDb(parsed);
+                        }
+                    }
                     return parsed;
                 }
             }
