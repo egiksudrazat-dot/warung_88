@@ -271,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!confirm('Hapus meja ini?')) return;
                 const id = parseInt(btn.dataset.id, 10);
                 const db = W88.getDb();
-                if (db.bookings.some(b => Number(b.id_meja) === id)) {
+                if (db.bookings.some(b => W88.getBookingMejaIds(b).includes(id))) {
                     W88.showInlineAlert('adminFlash', 'danger', 'Meja tidak dapat dihapus karena masih memiliki data booking.');
                     return;
                 }

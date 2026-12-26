@@ -92,7 +92,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Jumlah Pengunjung</label>
-                            <input type="number" name="jumlah_pengunjung" id="bookingJumlahTamu" class="form-control" required min="1" max="12" value="2">
+                            <input type="number" name="jumlah_pengunjung" id="bookingJumlahTamu" class="form-control" required min="1" max="44" value="2">
                         </div>
                     </div>
 
@@ -152,6 +152,8 @@
                         <span class="legend-item"><span class="legend-dot dipilih"></span> Orange: Sedang dipilih</span>
                         <span class="legend-item"><span class="legend-dot tidak-tersedia"></span> Abu-abu: Tidak tersedia</span>
                     </div>
+
+                    <div id="bookingCombineNote"></div>
 
                     <div class="seat-map-stage mb-3">
                         <div id="bookingLandmark" class="stage-landmark">Memuat Denah Area...</div>
@@ -240,7 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const previewEl = document.getElementById('previewBookingCode');
 
     const qAreaId = parseInt(W88.getQueryParam('id_area') || '', 10) || (areas[0] ? areas[0].id_area : 1);
-    const qMejaId = parseInt(W88.getQueryParam('id_meja') || '', 10) || 0;
+    const qMejaRaw = W88.getQueryParam('id_meja') || '';
     const qTanggal = W88.getQueryParam('tanggal') || today;
     const qMulai = W88.getQueryParam('jam_mulai') || '18:00';
     const qSelesai = W88.getQueryParam('jam_selesai') || '20:00';
@@ -255,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tglEl.value = qTanggal;
     mulaiEl.value = qMulai;
     selesaiEl.value = qSelesai;
-    document.getElementById('selectedMejaInput').value = qMejaId || '';
+    document.getElementById('selectedMejaInput').value = qMejaRaw;
 
     const nextBookingId = W88.nextId(db.bookings, 'id_booking');
     const updatePreviewCode = () => {
@@ -266,11 +268,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const seatLayout = new Warung88SeatLayout({
         containerId: 'bookingSeatGrid',
         landmarkId: 'bookingLandmark',
+        noteId: 'bookingCombineNote',
         selectedInputId: 'selectedMejaInput',
         summaryId: 'bookingSeatSummary',
         priceId: 'bookingTotalHarga',
         guestInputId: 'bookingJumlahTamu',
-        initialMejaId: qMejaId
+        initialMejaIds: qMejaRaw
     });
 
     const reloadDenah = () => {
@@ -279,8 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     areaEl.addEventListener('change', () => {
-        document.getElementById('selectedMejaInput').value = '';
-        seatLayout.selectedMejaId = '';
+        seatLayout.clearSelection();
         reloadDenah();
     });
     tglEl.addEventListener('change', reloadDenah);
@@ -298,7 +300,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const jamSelesai = selesaiEl.value;
         const jumlahTamu = parseInt(jumlahEl.value, 10) || 0;
         const selectedAreaId = parseInt(areaEl.value, 10) || 0;
-        const selectedMejaId = parseInt(document.getElementById('selectedMejaInput').value, 10) || 0;
+        const rawMejaVal = document.getElementById('selectedMejaInput').value || '';
+        const selectedMejaIds = [...new Set(
+            rawMejaVal.split(',').map(v => parseInt(v, 10)).filter(v => v > 0)
+        )];
         const catatan = document.getElementById('bookingCatatan').value.trim();
 
         const errors = [];
@@ -306,22 +311,33 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!tanggal || tanggal < today) errors.push(`Tanggal booking minimal hari ini (${W88.formatTanggalIndo(today)}).`);
         if (!jamMulai || !jamSelesai || jamSelesai <= jamMulai) errors.push('Jam selesai harus lebih besar dari jam mulai.');
         if (jamMulai < '11:00' || jamSelesai > '22:00') errors.push('Jam reservasi harus berada dalam jam operasional (11.00 - 22.00 WIB).');
-        if (selectedMejaId <= 0) errors.push('Silakan pilih nomor meja atau tempat duduk pada denah visual.');
+        if (!selectedMejaIds.length) errors.push('Silakan pilih nomor meja atau tempat duduk pada denah visual.');
         if (jumlahTamu < 1) errors.push('Jumlah pengunjung minimal 1 orang.');
 
         const currentDb = W88.getDb();
-        const meja = currentDb.meja.find(m => Number(m.id_meja) === selectedMejaId);
-        const area = meja ? currentDb.areas.find(a => Number(a.id_area) === Number(meja.id_area)) : null;
+        const area = currentDb.areas.find(a => Number(a.id_area) === selectedAreaId) || null;
+        const selectedMejaList = selectedMejaIds
+            .map(id => currentDb.meja.find(m => Number(m.id_meja) === id))
+            .filter(Boolean);
 
         if (!errors.length) {
-            if (!meja || !area) {
+            if (!area || selectedMejaList.length !== selectedMejaIds.length) {
                 errors.push('Meja yang dipilih tidak ditemukan.');
-            } else if (Number(meja.id_area) !== selectedAreaId) {
+            } else if (selectedMejaList.some(m => Number(m.id_area) !== selectedAreaId)) {
                 errors.push('Meja tidak sesuai dengan area yang dipilih.');
-            } else if (jumlahTamu > Number(meja.kapasitas)) {
-                errors.push(`Jumlah pengunjung (${jumlahTamu} orang) melebihi kapasitas meja ${meja.nomor_meja} (maksimal ${meja.kapasitas} orang).`);
-            } else if (!W88.isMejaAvailable(selectedMejaId, tanggal, jamMulai, jamSelesai)) {
-                errors.push(`Maaf, meja ${meja.nomor_meja} sudah dipesan atau tidak tersedia pada tanggal dan jam tersebut. Silakan pilih meja lain.`);
+            } else if (selectedMejaIds.length > 1 && !W88.canCombineTables(area.nama_area)) {
+                errors.push(`${area.nama_area} hanya mendukung pemilihan 1 meja per reservasi.`);
+            } else {
+                const totalKapasitas = selectedMejaList.reduce((sum, m) => sum + (Number(m.kapasitas) || 0), 0);
+                if (jumlahTamu > totalKapasitas) {
+                    const labelMeja = selectedMejaList.map(m => m.nomor_meja).join(', ');
+                    errors.push(`Jumlah pengunjung (${jumlahTamu} orang) melebihi total kapasitas meja ${labelMeja} (maksimal ${totalKapasitas} orang).`);
+                }
+                const unavailable = selectedMejaList.filter(m => !W88.isMejaAvailable(m.id_meja, tanggal, jamMulai, jamSelesai));
+                if (unavailable.length) {
+                    const labelBentrok = unavailable.map(m => m.nomor_meja).join(', ');
+                    errors.push(`Maaf, meja ${labelBentrok} sudah dipesan atau tidak tersedia pada tanggal dan jam tersebut. Silakan pilih meja lain.`);
+                }
             }
         }
 
@@ -341,7 +357,8 @@ document.addEventListener('DOMContentLoaded', () => {
             W88.saveSession(sess);
         }
 
-        const totalHarga = W88.getHargaReservasiArea(area.nama_area, meja.kapasitas);
+        const totalKapasitas = selectedMejaList.reduce((sum, m) => sum + (Number(m.kapasitas) || 0), 0);
+        const totalHarga = W88.getHargaReservasiArea(area.nama_area, totalKapasitas);
         const newBookingId = W88.nextId(currentDb.bookings, 'id_booking');
         const newPayId = W88.nextId(currentDb.pembayaran, 'id_pembayaran');
         const randHex = Math.floor(1000 + Math.random() * 9000).toString(16).toUpperCase();
@@ -350,7 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
         currentDb.bookings.push({
             id_booking: newBookingId,
             id_customer: customer.id_customer,
-            id_meja: selectedMejaId,
+            id_meja: selectedMejaIds[0],
+            id_meja_list: selectedMejaIds,
             tanggal_booking: tanggal,
             jam_mulai: `${jamMulai}:00`,
             jam_selesai: `${jamSelesai}:00`,

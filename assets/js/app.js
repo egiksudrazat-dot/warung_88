@@ -522,15 +522,30 @@
         return String(t).slice(0, 5);
     }
 
+    function canCombineTables(namaArea) {
+        const lower = String(namaArea || '').toLowerCase();
+        return lower.includes('aula') || lower.includes('lesehan') || lower.includes('vip') || lower.includes('rooftop');
+    }
+
+    function getBookingMejaIds(booking) {
+        if (!booking) return [];
+        if (Array.isArray(booking.id_meja_list) && booking.id_meja_list.length) {
+            return booking.id_meja_list.map(id => Number(id)).filter(id => id > 0);
+        }
+        const single = Number(booking.id_meja);
+        return single > 0 ? [single] : [];
+    }
+
     function isMejaAvailable(idMeja, tanggal, jamMulai, jamSelesai, ignoreBookingId = null) {
         const db = getDb();
-        const meja = db.meja.find(m => Number(m.id_meja) === Number(idMeja));
+        const targetId = Number(idMeja);
+        const meja = db.meja.find(m => Number(m.id_meja) === targetId);
         if (!meja || meja.status !== 'Tersedia') return false;
 
         const mStart = normalizeTime(jamMulai);
         const mEnd = normalizeTime(jamSelesai);
         const clash = db.bookings.some(b => {
-            if (Number(b.id_meja) !== Number(idMeja)) return false;
+            if (!getBookingMejaIds(b).includes(targetId)) return false;
             if (ignoreBookingId !== null && Number(b.id_booking) === Number(ignoreBookingId)) return false;
             if (b.tanggal_booking !== tanggal) return false;
             if (b.status_booking === 'Dibatalkan' || b.status_booking === 'Selesai') return false;
@@ -560,8 +575,9 @@
             .filter(m => Number(m.id_area) === Number(idArea))
             .sort((a, b) => a.nomor_meja.localeCompare(b.nomor_meja))
             .map(m => {
+                const mejaId = Number(m.id_meja);
                 const bentrok = db.bookings.filter(b => {
-                    if (Number(b.id_meja) !== Number(m.id_meja)) return false;
+                    if (!getBookingMejaIds(b).includes(mejaId)) return false;
                     if (b.tanggal_booking !== tanggal) return false;
                     if (b.status_booking === 'Dibatalkan' || b.status_booking === 'Selesai') return false;
                     return mStart < normalizeTime(b.jam_selesai) && mEnd > normalizeTime(b.jam_mulai);
@@ -585,6 +601,7 @@
         return {
             success: true,
             area,
+            can_combine: canCombineTables(area.nama_area),
             landmark: getAreaLandmark(area.nama_area),
             meja: mejaList,
         };
@@ -594,17 +611,25 @@
         const db = getDb();
         return db.bookings.map(b => {
             const cust = db.customers.find(c => Number(c.id_customer) === Number(b.id_customer)) || {};
-            const meja = db.meja.find(m => Number(m.id_meja) === Number(b.id_meja)) || {};
-            const area = db.areas.find(a => Number(a.id_area) === Number(meja.id_area)) || {};
+            const mejaIds = getBookingMejaIds(b);
+            const mejaList = mejaIds
+                .map(id => db.meja.find(m => Number(m.id_meja) === id))
+                .filter(Boolean);
+            const primaryMeja = mejaList[0] || {};
+            const area = db.areas.find(a => Number(a.id_area) === Number(primaryMeja.id_area)) || {};
             const pay = db.pembayaran.find(p => Number(p.id_booking) === Number(b.id_booking)) || null;
+            const totalKap = mejaList.reduce((sum, m) => sum + (Number(m.kapasitas) || 0), 0);
+            const nomorMeja = mejaList.length ? mejaList.map(m => m.nomor_meja).join(', ') : '-';
             return {
                 ...b,
+                id_meja_list: mejaIds,
+                jumlah_meja: mejaList.length,
                 nama_customer: cust.nama_customer || '-',
                 email: cust.email || '-',
                 no_telepon: cust.no_telepon || '-',
                 alamat: cust.alamat || '-',
-                nomor_meja: meja.nomor_meja || '-',
-                kapasitas_meja: meja.kapasitas || 0,
+                nomor_meja: nomorMeja,
+                kapasitas_meja: totalKap,
                 id_area: area.id_area || 0,
                 nama_area: area.nama_area || '-',
                 id_pembayaran: pay ? pay.id_pembayaran : null,
@@ -742,6 +767,8 @@
         syncPublicNavbar,
         syncAdminHeader,
         syncCustomerSidebar,
+        canCombineTables,
+        getBookingMejaIds,
         isMejaAvailable,
         getMejaWithAvailability,
         getEnrichedBookings,

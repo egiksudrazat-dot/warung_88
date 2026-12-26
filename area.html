@@ -150,6 +150,8 @@
             <span class="legend-item"><span class="legend-dot tidak-tersedia"></span> Abu-abu: Tidak tersedia</span>
         </div>
 
+        <div id="areaCombineNote"></div>
+
         <!-- Denah Meja Visual -->
         <div class="seat-map-stage">
             <div id="areaLandmark" class="stage-landmark">Memuat Denah...</div>
@@ -283,15 +285,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const seatMap = new Warung88SeatLayout({
         containerId: 'areaSeatGrid',
         landmarkId: 'areaLandmark',
+        noteId: 'areaCombineNote',
         summaryId: 'selectedSeatInfo',
-        onSelect: (meja) => {
-            const qs = new URLSearchParams({
+        onSelect: (mejas) => {
+            const list = Array.isArray(mejas) ? mejas : (mejas ? [mejas] : []);
+            const paramsObj = {
                 id_area: selectedAreaId,
-                id_meja: meja.id_meja,
                 tanggal: tglEl.value,
                 jam_mulai: mulaiEl.value,
                 jam_selesai: selesaiEl.value
-            });
+            };
+            if (list.length) {
+                paramsObj.id_meja = list.map(m => m.id_meja).join(',');
+            }
+            const qs = new URLSearchParams(paramsObj);
             btnBooking.href = 'booking.html?' + qs.toString();
         }
     });
