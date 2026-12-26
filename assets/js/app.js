@@ -7,6 +7,8 @@
 
     const DB_KEY = 'w88_static_db_v1';
     const SESSION_KEY = 'w88_static_session_v1';
+    // Ubah nomor WhatsApp default di sini jika ingin mengganti secara permanen di seluruh perangkat
+    const DEFAULT_WA_NUMBER = '0812-8888-0088';
 
     function localDateStr(offsetDays = 0) {
         const d = new Date();
@@ -169,6 +171,9 @@
                     kode_transaksi: 'TRX-W88-2026-0003',
                 },
             ],
+            settings: {
+                whatsapp: DEFAULT_WA_NUMBER,
+            },
         };
     }
 
@@ -178,13 +183,19 @@
             if (raw) {
                 const parsed = JSON.parse(raw);
                 if (parsed && Array.isArray(parsed.areas) && Array.isArray(parsed.meja)) {
+                    let changed = false;
                     if (Array.isArray(parsed.admins)) {
                         const adminRec = parsed.admins.find(a => a.username === 'admin' && a.password === 'admin123');
                         if (adminRec) {
                             adminRec.password = 'wr88admin@kasir';
-                            saveDb(parsed);
+                            changed = true;
                         }
                     }
+                    if (!parsed.settings || !parsed.settings.whatsapp) {
+                        parsed.settings = { whatsapp: DEFAULT_WA_NUMBER };
+                        changed = true;
+                    }
+                    if (changed) saveDb(parsed);
                     return parsed;
                 }
             }
@@ -637,7 +648,70 @@
         return new URLSearchParams(window.location.search).get(name);
     }
 
+    function normalizeWaNumber(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('0')) {
+            digits = '62' + digits.slice(1);
+        } else if (digits.startsWith('8')) {
+            digits = '62' + digits;
+        }
+        return digits;
+    }
+
+    function getWhatsappConfig() {
+        const db = getDb();
+        const display = (db.settings && db.settings.whatsapp) ? String(db.settings.whatsapp).trim() : DEFAULT_WA_NUMBER;
+        const digits = normalizeWaNumber(display) || normalizeWaNumber(DEFAULT_WA_NUMBER);
+        const text = encodeURIComponent('Halo Warung 88, saya ingin bertanya mengenai reservasi meja.');
+        return {
+            display,
+            digits,
+            url: `https://wa.me/${digits}?text=${text}`,
+        };
+    }
+
+    function setWhatsappNumber(newNumber) {
+        const display = String(newNumber || '').trim();
+        const digits = normalizeWaNumber(display);
+        if (!/^62\d{8,14}$/.test(digits)) {
+            return { success: false, message: 'Nomor WhatsApp tidak valid. Gunakan format nomor Indonesia, misal 0812-8888-0088 atau 6281288880088.' };
+        }
+        const db = getDb();
+        db.settings = db.settings || {};
+        db.settings.whatsapp = display;
+        saveDb(db);
+        syncContactInfo();
+        return { success: true, config: getWhatsappConfig() };
+    }
+
+    function resetWhatsappNumber() {
+        const db = getDb();
+        db.settings = db.settings || {};
+        db.settings.whatsapp = DEFAULT_WA_NUMBER;
+        saveDb(db);
+        syncContactInfo();
+        return getWhatsappConfig();
+    }
+
+    function syncContactInfo() {
+        const cfg = getWhatsappConfig();
+        document.querySelectorAll('.w88-wa-link').forEach(el => {
+            el.href = cfg.url;
+            el.target = '_blank';
+            el.rel = 'noopener noreferrer';
+        });
+        document.querySelectorAll('.w88-wa-number').forEach(el => {
+            el.textContent = cfg.display;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        syncContactInfo();
+    });
+
     global.W88 = {
+        DEFAULT_WA_NUMBER,
         localDateStr,
         nowDateTimeStr,
         getDb,
@@ -674,5 +748,10 @@
         nextId,
         readImageAsDataUrl,
         getQueryParam,
+        normalizeWaNumber,
+        getWhatsappConfig,
+        setWhatsappNumber,
+        resetWhatsappNumber,
+        syncContactInfo,
     };
 })(window);

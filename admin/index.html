@@ -115,6 +115,31 @@
                 </div>
             </div>
 
+            <div class="card-w88-static p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-0"><i class="bi bi-whatsapp text-success me-2"></i>Pengaturan Kontak WhatsApp</h5>
+                        <small class="text-muted">Ubah nomor WhatsApp tujuan bila nomor sebelumnya mengalami kendala. Tautan WA di web akan langsung menyesuaikan.</small>
+                    </div>
+                    <a id="admWaPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success">
+                        <i class="bi bi-whatsapp me-1"></i>Uji Link WA
+                    </a>
+                </div>
+                <form id="formAdminWa" class="row g-2 align-items-end">
+                    <div class="col-md-5">
+                        <label for="adminWaInput" class="form-label small fw-semibold">Nomor WhatsApp Aktif</label>
+                        <input type="text" id="adminWaInput" class="form-control" required placeholder="Contoh: 0812-8888-0088">
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-w88">
+                            <i class="bi bi-save me-1"></i>Simpan Nomor WA
+                        </button>
+                        <button type="button" id="btnResetWa" class="btn btn-outline-secondary">Reset Default</button>
+                    </div>
+                </form>
+                <div class="small text-muted mt-2">Link aktif: <code id="admWaUrlPreview">-</code></div>
+            </div>
+
             <div class="card-w88-static p-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold mb-0">Reservasi Terbaru</h5>
@@ -157,6 +182,35 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('admStatBooking').textContent = db.bookings.length;
     document.getElementById('admStatOmzet').textContent = W88.formatRupiah(totalTransaksi);
     document.getElementById('admStatPending').textContent = pendingCount;
+
+    const waInput = document.getElementById('adminWaInput');
+    const waPreviewLink = document.getElementById('admWaPreviewLink');
+    const waUrlPreview = document.getElementById('admWaUrlPreview');
+
+    const renderWaConfig = () => {
+        const cfg = W88.getWhatsappConfig();
+        waInput.value = cfg.display;
+        waPreviewLink.href = cfg.url;
+        waUrlPreview.textContent = cfg.url;
+    };
+    renderWaConfig();
+
+    document.getElementById('formAdminWa').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = W88.setWhatsappNumber(waInput.value);
+        if (!res.success) {
+            W88.showInlineAlert('adminFlash', 'danger', res.message);
+            return;
+        }
+        renderWaConfig();
+        W88.showInlineAlert('adminFlash', 'success', `Nomor WhatsApp berhasil diperbarui ke ${res.config.display}.`);
+    });
+
+    document.getElementById('btnResetWa').addEventListener('click', () => {
+        const cfg = W88.resetWhatsappNumber();
+        renderWaConfig();
+        W88.showInlineAlert('adminFlash', 'info', `Nomor WhatsApp dikembalikan ke default (${cfg.display}).`);
+    });
 
     const latest = W88.getEnrichedBookings().sort((a, b) => b.id_booking - a.id_booking).slice(0, 8);
     document.getElementById('admLatestBookings').innerHTML = latest.map(b => `

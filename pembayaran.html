@@ -151,17 +151,19 @@
             <div class="col-md-4 col-lg-4">
                 <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
                 <ul class="list-unstyled small opacity-85 mb-0">
-                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
-                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
-                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Minggu: 11.00 - 22.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online: 11.00 - 22.00 WIB</li>
                 </ul>
             </div>
             <div class="col-md-4 col-lg-4">
                 <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
                 <ul class="list-unstyled small opacity-85 mb-0">
-                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
-                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
-                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Tengku Amir Hamzah No.Km.24, Nangka, Kec. Binjai Utara, Kota Binjai, Sumatera Utara 20351</li>
+                    <li class="mb-1">
+                        <a href="https://wa.me/6281288880088?text=Halo%20Warung%2088%2C%20saya%20ingin%20bertanya%20mengenai%20reservasi%20meja." target="_blank" rel="noopener noreferrer" class="w88-wa-link text-decoration-none">
+                            <i class="bi bi-whatsapp text-warning me-2"></i>WhatsApp: <span class="w88-wa-number">0812-8888-0088</span>
+                        </a>
+                    </li>
                     <li class="mt-2">
                         <a href="admin/login.html" class="small text-decoration-none">
                             <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
@@ -239,10 +241,11 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    const waDisplay = W88.getWhatsappConfig().display;
     const metodeList = [
         ['Transfer Bank', 'bi-bank', 'BCA 880-123-4567 / Mandiri 137-00-8880088 a.n. WARUNG 88'],
         ['QRIS', 'bi-qr-code-scan', 'Scan QRIS Warung 88 di meja kasir / gambar QRIS resmi lalu unggah bukti'],
-        ['E-Wallet', 'bi-phone', 'GoPay / OVO / DANA / ShopeePay ke 0812-8888-0088 a.n. WARUNG 88'],
+        ['E-Wallet', 'bi-phone', `GoPay / OVO / DANA / ShopeePay ke ${waDisplay} a.n. WARUNG 88`],
         ['Pembayaran di tempat (Cash)', 'bi-cash-stack', 'Bayar langsung di kasir Warung 88 saat tiba (dikonfirmasi Admin)'],
     ];
     const currentMetode = data.metode_pembayaran || 'Transfer Bank';

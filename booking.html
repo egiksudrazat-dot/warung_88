@@ -61,7 +61,7 @@
     <div id="flashArea"></div>
     <div id="errorArea"></div>
 
-    <form id="formBooking">
+    <form id="formBooking" novalidate>
         <input type="hidden" name="id_meja" id="selectedMejaInput" value="">
 
         <div class="row g-4">
@@ -99,11 +99,11 @@
                     <div class="row g-2 mb-3">
                         <div class="col-6">
                             <label class="form-label small fw-semibold">Jam Mulai</label>
-                            <input type="time" name="jam_mulai" id="bookingJamMulai" class="form-control" required min="09:00" max="22:00" value="18:00">
+                            <input type="time" name="jam_mulai" id="bookingJamMulai" class="form-control" required min="11:00" max="21:30" value="18:00">
                         </div>
                         <div class="col-6">
                             <label class="form-label small fw-semibold">Jam Selesai</label>
-                            <input type="time" name="jam_selesai" id="bookingJamSelesai" class="form-control" required min="10:00" max="23:00" value="20:00">
+                            <input type="time" name="jam_selesai" id="bookingJamSelesai" class="form-control" required min="11:30" max="22:00" value="20:00">
                         </div>
                     </div>
 
@@ -185,17 +185,19 @@
             <div class="col-md-4 col-lg-4">
                 <h6 class="text-white fw-bold mb-3">Jam Operasional</h6>
                 <ul class="list-unstyled small opacity-85 mb-0">
-                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Jumat: 10.00 - 22.00 WIB</li>
-                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Sabtu - Minggu: 09.00 - 23.00 WIB</li>
-                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online Buka 24 Jam</li>
+                    <li class="mb-1"><i class="bi bi-clock text-warning me-2"></i>Senin - Minggu: 11.00 - 22.00 WIB</li>
+                    <li><i class="bi bi-calendar-check text-warning me-2"></i>Reservasi Online: 11.00 - 22.00 WIB</li>
                 </ul>
             </div>
             <div class="col-md-4 col-lg-4">
                 <h6 class="text-white fw-bold mb-3">Alamat &amp; Kontak</h6>
                 <ul class="list-unstyled small opacity-85 mb-0">
-                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Panembahan Senopati No. 88, Yogyakarta</li>
-                    <li class="mb-1"><i class="bi bi-telephone text-warning me-2"></i>(0274) 888-0088 / 0812-8888-0088</li>
-                    <li class="mb-1"><i class="bi bi-envelope text-warning me-2"></i>reservasi@warung88.id</li>
+                    <li class="mb-1"><i class="bi bi-geo-alt text-warning me-2"></i>Jl. Tengku Amir Hamzah No.Km.24, Nangka, Kec. Binjai Utara, Kota Binjai, Sumatera Utara 20351</li>
+                    <li class="mb-1">
+                        <a href="https://wa.me/6281288880088?text=Halo%20Warung%2088%2C%20saya%20ingin%20bertanya%20mengenai%20reservasi%20meja." target="_blank" rel="noopener noreferrer" class="w88-wa-link text-decoration-none">
+                            <i class="bi bi-whatsapp text-warning me-2"></i>WhatsApp: <span class="w88-wa-number">0812-8888-0088</span>
+                        </a>
+                    </li>
                     <li class="mt-2">
                         <a href="admin/login.html" class="small text-decoration-none">
                             <i class="bi bi-shield-lock me-1"></i>Login Pengelola / Admin
@@ -303,7 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!namaInput || !telpInput) errors.push('Nama customer dan nomor telepon wajib diisi.');
         if (!tanggal || tanggal < today) errors.push(`Tanggal booking minimal hari ini (${W88.formatTanggalIndo(today)}).`);
         if (!jamMulai || !jamSelesai || jamSelesai <= jamMulai) errors.push('Jam selesai harus lebih besar dari jam mulai.');
-        if (jamMulai < '09:00' || jamSelesai > '23:00') errors.push('Jam reservasi harus berada dalam jam operasional (09.00 - 23.00 WIB).');
+        if (jamMulai < '11:00' || jamSelesai > '22:00') errors.push('Jam reservasi harus berada dalam jam operasional (11.00 - 22.00 WIB).');
         if (selectedMejaId <= 0) errors.push('Silakan pilih nomor meja atau tempat duduk pada denah visual.');
         if (jumlahTamu < 1) errors.push('Jumlah pengunjung minimal 1 orang.');
 
