@@ -8,7 +8,7 @@
     const DB_KEY = 'w88_static_db_v1';
     const SESSION_KEY = 'w88_static_session_v1';
     // Ubah nomor WhatsApp default di sini jika ingin mengganti secara permanen di seluruh perangkat
-    const DEFAULT_WA_NUMBER = '0812-8888-0088';
+    const DEFAULT_WA_NUMBER = '+62 831-7612-3107';
 
     function localDateStr(offsetDays = 0) {
         const d = new Date();
@@ -191,7 +191,7 @@
                             changed = true;
                         }
                     }
-                    if (!parsed.settings || !parsed.settings.whatsapp) {
+                    if (!parsed.settings || !parsed.settings.whatsapp || parsed.settings.whatsapp === '0812-8888-0088') {
                         parsed.settings = { whatsapp: DEFAULT_WA_NUMBER };
                         changed = true;
                     }
@@ -700,7 +700,7 @@
         const display = String(newNumber || '').trim();
         const digits = normalizeWaNumber(display);
         if (!/^62\d{8,14}$/.test(digits)) {
-            return { success: false, message: 'Nomor WhatsApp tidak valid. Gunakan format nomor Indonesia, misal 0812-8888-0088 atau 6281288880088.' };
+            return { success: false, message: 'Nomor WhatsApp tidak valid. Gunakan format nomor Indonesia, misal +62 831-7612-3107 atau 083176123107.' };
         }
         const db = getDb();
         db.settings = db.settings || {};
