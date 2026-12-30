@@ -149,8 +149,8 @@ h1, h2, h3, h4, .font-heritage {
 .hero-w88 {
     position: relative;
     min-height: 540px;
-    background: linear-gradient(105deg, rgba(35, 20, 16, 0.92) 0%, rgba(62, 39, 35, 0.78) 55%, rgba(43, 25, 21, 0.62) 100%),
-                url('../images/hero-warung.svg') center/cover no-repeat;
+    background: linear-gradient(105deg, rgba(35, 20, 16, 0.88) 0%, rgba(62, 39, 35, 0.68) 55%, rgba(43, 25, 21, 0.45) 100%),
+                url('../images/hero-bg-warung88.jpg') center 55%/cover no-repeat;
     color: var(--w88-cream);
     display: flex;
     align-items: center;
